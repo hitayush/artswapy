@@ -11,6 +11,7 @@ import RevealRoot from '@/components/primitives/RevealRoot';
 import ThemeToggle from '@/components/primitives/ThemeToggle.client';
 import SofttouchCaseStudy from '@/components/case-studies/SofttouchCaseStudy';
 import MoleculeCaseStudy from '@/components/case-studies/MoleculeCaseStudy';
+import FooterClose from '@/components/sections/FooterClose/FooterClose';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -133,206 +134,222 @@ export default async function CaseStudyPage({ params }: PageProps) {
           enquiryHref={enquiryHref}
         />
       ) : (
-        <>
-      {/* Top Navigation Bar */}
-      <header className="cs-topbar">
-        <div className="cs-topbar-inner">
-          <Link href="/" className="cs-back-link" aria-label="Back to Studio">
-            <span className="arrow-back" aria-hidden="true">←</span>
-            <span>Back to Studio</span>
-          </Link>
-          <div className="cs-brand-mark">
-            <Link href="/" className="wordmark">
-              {site.name}
-            </Link>
-          </div>
-          <div className="cs-topbar-action">
-            <ThemeToggle />
-            <CTAButton href={enquiryHref} label="Enquire like this" size="sm" />
-          </div>
-        </div>
-      </header>
-
-      {/* Monumental Hero */}
-      <RevealRoot as="section" className="cs-hero">
-        <div className="cs-hero-inner">
-          <div className="cs-kicker-row" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
-            <span className="cs-kicker-tag mono">[ CASE STUDY · {project.year} ]</span>
-            <span className="cs-kicker-cat mono">{project.category}</span>
-            {project.placeholder && <PlaceholderTag>Concept Study</PlaceholderTag>}
-          </div>
-
-          <h1 className="cs-monument-title" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
-            {project.name}
-          </h1>
-          <p className="cs-lead-summary" data-r="rise" style={{ '--i': 2 } as React.CSSProperties}>
-            {project.summary}
-          </p>
-
-          {/* Quick Specs Grid */}
-          <div className="cs-specs-grid" data-r="rise" style={{ '--i': 3 } as React.CSSProperties}>
-            <div className="cs-spec-item">
-              <span className="spec-label mono">Discipline</span>
-              <strong className="spec-value">{project.discipline ?? 'Brand Strategy & Identity'}</strong>
-            </div>
-            {cs?.clientType && (
-              <div className="cs-spec-item">
-                <span className="spec-label mono">Client Type</span>
-                <strong className="spec-value">{cs.clientType}</strong>
+        <div className="cs-st-case-flow">
+          {/* Top Navigation Bar (matching Softtouch) */}
+          <header className="cs-topbar">
+            <div className="cs-topbar-inner">
+              <Link href="/" className="cs-back-link" aria-label="Back to Studio">
+                <span className="arrow-back" aria-hidden="true">←</span>
+                <span>Back to Studio</span>
+              </Link>
+              <div className="cs-brand-mark">
+                <Link href="/" className="wordmark">
+                  {site.name}
+                </Link>
               </div>
+              <div className="cs-topbar-action">
+                <ThemeToggle />
+                <CTAButton href={enquiryHref} label="Enquire like this" size="sm" />
+              </div>
+            </div>
+          </header>
+
+          <main id="main" tabIndex={-1}>
+            {/* Feature Hero Visual Frame */}
+            <RevealRoot as="section" className="cs-st-sec cs-st-guttered" style={{ paddingTop: 'clamp(16px, 2.2vw, 28px)' }}>
+              <div className="cs-st-panel-single cs-st-mark-stage" data-r="shutter">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.preview.alt}
+                    className="cs-st-img-natural"
+                    loading="eager"
+                  />
+                ) : (
+                  <div className="cs-hero-mark" role="img" aria-label={project.preview.alt}>
+                    {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
+                  </div>
+                )}
+              </div>
+            </RevealRoot>
+
+            {/* Inset Identity Intro Card (matching Softtouch .cs-st-intro-card) */}
+            <RevealRoot as="section" className="cs-st-sec cs-st-intro" aria-label="Project Introduction">
+              <div className="cs-st-container">
+                <div className="cs-st-intro-card" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                  <div className="cs-st-meta-row">
+                    <span className="cs-st-tag mono">[ CASE STUDY{project.year ? ` · ${project.year}` : ''} ]</span>
+                    <span className="cs-st-cat mono">{project.category}</span>
+                    <span className="cs-st-pill mono">{project.discipline ?? 'Brand Strategy & Identity'}</span>
+                    {project.placeholder && <PlaceholderTag>Concept Study</PlaceholderTag>}
+                  </div>
+
+                  <div className="cs-st-title-wrap">
+                    <h1 className="cs-st-monument-title">{project.name}</h1>
+                    <span className="cs-st-title-thread" aria-hidden="true" />
+                  </div>
+
+                  <p className="cs-st-lead-summary">{project.summary}</p>
+
+                  <div className="cs-st-specs-grid">
+                    <div className="cs-st-spec-box">
+                      <span className="spec-label mono">DISCIPLINE</span>
+                      <strong className="spec-value">{project.discipline ?? 'Brand Strategy & Identity'}</strong>
+                    </div>
+                    {cs?.clientType && (
+                      <div className="cs-st-spec-box">
+                        <span className="spec-label mono">CLIENT TYPE</span>
+                        <strong className="spec-value">{cs.clientType}</strong>
+                      </div>
+                    )}
+                    {cs?.timeline && (
+                      <div className="cs-st-spec-box">
+                        <span className="spec-label mono">TIMELINE</span>
+                        <strong className="spec-value">{cs.timeline}</strong>
+                      </div>
+                    )}
+                    <div className="cs-st-spec-box">
+                      <span className="spec-label mono">CREATIVE DIRECTION</span>
+                      <strong className="spec-value">{site.founder}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </RevealRoot>
+
+            {/* Challenge, Strategic Solution & Deliverables */}
+            {cs && (
+              <>
+                <RevealRoot as="section" className="cs-st-sec cs-st-process-note" aria-label="The Challenge and Strategic Solution">
+                  <div className="cs-st-container">
+                    <div className="cs-st-story-box" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                      <div className="cs-st-story-col">
+                        <span className="mono cs-st-cat" style={{ whiteSpace: 'pre' }}>[ 01 · THE CHALLENGE ]</span>
+                        <h2 className="cs-st-strategy-heading">Breaking through category inertia.</h2>
+                        <p className="cs-st-strategy-body">{cs.challenge}</p>
+                      </div>
+                      <div className="cs-st-story-col">
+                        <span className="mono cs-st-cat" style={{ whiteSpace: 'pre' }}>[ 02 · STRATEGIC SOLUTION ]</span>
+                        <h2 className="cs-st-strategy-heading">Form follows uncompromising meaning.</h2>
+                        <p className="cs-st-strategy-body">{cs.solution}</p>
+                      </div>
+                    </div>
+                  </div>
+                </RevealRoot>
+
+                {cs.deliverables.length > 0 && (
+                  <RevealRoot as="section" className="cs-st-sec cs-st-process-note" aria-label="Deliverables">
+                    <div className="cs-st-container">
+                      <div className="cs-st-deliverables-box" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                        <span className="mono cs-st-cat">[ CORE DELIVERABLES ARCHITECTURE ]</span>
+                        <ul className="cs-deliverables-list">
+                          {cs.deliverables.map((item, idx) => (
+                            <li key={idx} className="cs-deliverable-item">
+                              <span className="bullet-thread" aria-hidden="true">—</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </RevealRoot>
+                )}
+
+                {cs.pillars && (
+                  <RevealRoot as="section" className="cs-pillars-section" data-inverse-section="">
+                    <div className="cs-st-container">
+                      <div className="cs-pillars-header">
+                        <span className="ph-tag orange-tag" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                          [ THE 5 BRANDING PILLARS ]
+                        </span>
+                        <h2 className="heading cs-pillars-title" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
+                          The Complete Brand Architecture
+                        </h2>
+                        <p className="body muted cs-pillars-subtitle" data-r="rise" style={{ '--i': 2 } as React.CSSProperties}>
+                          A rigorous, full-stack brand identity system built to endure across physical and digital touchpoints.
+                        </p>
+                      </div>
+
+                      <div className="cs-pillars-grid">
+                        {Object.entries(cs.pillars).map(([key, pillar], pIdx) => {
+                          if (!pillar) return null;
+                          return (
+                            <article key={key} className="cs-pillar-card" data-r="rise" style={{ '--i': pIdx } as React.CSSProperties}>
+                              <span className="pillar-title-tag mono">{pillar.title}</span>
+                              <h3 className="pillar-name">{pillar.summary}</h3>
+                              <ul className="pillar-details-list">
+                                {pillar.details.map((point, i) => (
+                                  <li key={i} className="pillar-detail-item">
+                                    <span className="pillar-bullet" aria-hidden="true">✦</span>
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </RevealRoot>
+                )}
+              </>
             )}
-            {cs?.timeline && (
-              <div className="cs-spec-item">
-                <span className="spec-label mono">Timeline</span>
-                <strong className="spec-value">{cs.timeline}</strong>
+
+            {/* Iconic Vector Signature Specimen Card (matching Softtouch .cs-st-detail-card) */}
+            <RevealRoot as="section" className="cs-st-sec cs-st-detail-section" aria-label="Iconic Vector Signature">
+              <div className="cs-st-container cs-st-detail-wrap">
+                <div className="cs-st-detail-card" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                  <div className="cs-st-detail-layout">
+                    <div className="cs-st-detail-thumb">
+                      <div className="cs-st-detail-thumb-mark" role="img" aria-label={project.preview.alt}>
+                        {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
+                      </div>
+                    </div>
+                    <div className="cs-st-detail-content">
+                      <span className="mono cs-st-cat">[ ICONIC VECTOR SIGNATURE ]</span>
+                      <h3 className="cs-st-detail-title">Geometry, proportion &amp; resonance</h3>
+                      <p className="body cs-st-detail-p">
+                        Designed to retain instant legibility at 16px favicon scale and monumental impact on architectural signage and tactile packaging finishes.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            )}
-            <div className="cs-spec-item">
-              <span className="spec-label mono">Creative Direction</span>
-              <strong className="spec-value">{site.founder}</strong>
-            </div>
-          </div>
-        </div>
+            </RevealRoot>
 
-        {/* Feature Hero Image */}
-        <div className="cs-hero-media" data-r="shutter" data-cursor="explore">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.preview.alt}
-              className="cs-hero-img"
-              loading="eager"
-            />
-          ) : (
-            <div className="cs-hero-mark" role="img" aria-label={project.preview.alt}>
-              {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
-            </div>
-          )}
-        </div>
-      </RevealRoot>
+            {/* Closing CTA & Study Navigation (matching Softtouch .cs-st-closing) */}
+            <RevealRoot as="section" className="cs-st-sec cs-st-closing" aria-label="Collaboration and Project Navigation">
+              <div className="cs-st-container">
+                <div className="cs-enquiry-banner" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
+                  <div className="cs-enquiry-content">
+                    <span className="ph-tag orange-tag mono">[ START A COLLABORATION ]</span>
+                    <h2 className="heading cs-enquiry-title">Ready for an enduring brand system?</h2>
+                    <p className="body muted">
+                      Direct founder-to-founder collaboration from initial positioning through production-ready packaging and digital applications.
+                    </p>
+                  </div>
+                  <CTAButton href={enquiryHref} label="Start your project" />
+                </div>
 
-      {/* Challenge & Strategic Solution */}
-      {cs && (
-        <RevealRoot as="section" className="cs-narrative-section">
-          <div className="cs-container">
-            <div className="cs-narrative-grid">
-              <div className="cs-narrative-block" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
-                <span className="eyebrow cs-section-tag">[ 01 · THE CHALLENGE ]</span>
-                <h2 className="heading cs-narrative-heading">Breaking through category inertia.</h2>
-                <p className="body cs-narrative-body">{cs.challenge}</p>
+                <nav className="cs-pagination-nav-bar" aria-label="Case study navigation" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
+                  <Link href={prevProject.href ?? `/work/${prevProject.id}/`} className="cs-page-nav cs-nav-prev">
+                    <span className="small mono muted">← Previous Study</span>
+                    <strong className="nav-project-name">{prevProject.name}</strong>
+                    <span className="small muted">{prevProject.category}</span>
+                  </Link>
+
+                  <Link href={nextProject.href ?? `/work/${nextProject.id}/`} className="cs-page-nav cs-nav-next">
+                    <span className="small mono muted">Next Study →</span>
+                    <strong className="nav-project-name">{nextProject.name}</strong>
+                    <span className="small muted">{nextProject.category}</span>
+                  </Link>
+                </nav>
               </div>
-              <div className="cs-narrative-block" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
-                <span className="eyebrow cs-section-tag">[ 02 · STRATEGIC SOLUTION ]</span>
-                <h2 className="heading cs-narrative-heading">Form follows uncompromising meaning.</h2>
-                <p className="body cs-narrative-body">{cs.solution}</p>
-              </div>
-            </div>
+            </RevealRoot>
+          </main>
 
-            {/* Deliverables Checklist */}
-            {cs.deliverables.length > 0 && (
-              <div className="cs-deliverables-box" data-r="rise" style={{ '--i': 2 } as React.CSSProperties}>
-                <span className="eyebrow">[ CORE DELIVERABLES ARCHITECTURE ]</span>
-                <ul className="cs-deliverables-list">
-                  {cs.deliverables.map((item, idx) => (
-                    <li key={idx} className="cs-deliverable-item">
-                      <span className="bullet-thread" aria-hidden="true">—</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </RevealRoot>
-      )}
-
-      {/* The 5 Branding Pillars Breakdown */}
-      {cs?.pillars && (
-        <RevealRoot as="section" className="cs-pillars-section" data-inverse-section="">
-          <div className="cs-container">
-            <div className="cs-pillars-header">
-              <span className="ph-tag orange-tag" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
-                [ THE 5 BRANDING PILLARS ]
-              </span>
-              <h2 className="heading cs-pillars-title" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
-                The Complete Brand Architecture
-              </h2>
-              <p className="body muted cs-pillars-subtitle" data-r="rise" style={{ '--i': 2 } as React.CSSProperties}>
-                A rigorous, full-stack brand identity system built to endure across physical and digital touchpoints.
-              </p>
-            </div>
-
-            <div className="cs-pillars-grid">
-              {Object.entries(cs.pillars).map(([key, pillar], pIdx) => {
-                if (!pillar) return null;
-                return (
-                  <article key={key} className="cs-pillar-card" data-r="rise" style={{ '--i': pIdx } as React.CSSProperties}>
-                    <span className="pillar-title-tag mono">{pillar.title}</span>
-                    <h3 className="pillar-name">{pillar.summary}</h3>
-                    <ul className="pillar-details-list">
-                      {pillar.details.map((point, i) => (
-                        <li key={i} className="pillar-detail-item">
-                          <span className="pillar-bullet" aria-hidden="true">✦</span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </RevealRoot>
-      )}
-
-      {/* Visual Identity Mark Section */}
-      <RevealRoot as="section" className="cs-mark-section">
-        <div className="cs-container">
-          <div className="cs-mark-card" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
-            <div className="cs-mark-preview">
-              {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
-            </div>
-            <div className="cs-mark-content">
-              <span className="eyebrow">[ ICONIC VECTOR SIGNATURE ]</span>
-              <h3 className="heading cs-mark-title">Geometry, proportion & resonance</h3>
-              <p className="body muted">
-                Designed to retain instant legibility at 16px favicon scale and monumental impact on architectural signage and tactile packaging finishes.
-              </p>
-            </div>
-          </div>
+          <FooterClose />
         </div>
-      </RevealRoot>
-
-      {/* Project Pagination & Enquiry Footer */}
-      <RevealRoot as="footer" className="cs-footer">
-        <div className="cs-container">
-          <div className="cs-pagination-grid" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
-            <Link href={prevProject.href ?? `/work/${prevProject.id}/`} className="cs-page-nav cs-nav-prev">
-              <span className="small mono muted">← Previous Study</span>
-              <strong className="nav-project-name">{prevProject.name}</strong>
-              <span className="small muted">{prevProject.category}</span>
-            </Link>
-
-            <Link href={nextProject.href ?? `/work/${nextProject.id}/`} className="cs-page-nav cs-nav-next">
-              <span className="small mono muted">Next Study →</span>
-              <strong className="nav-project-name">{nextProject.name}</strong>
-              <span className="small muted">{nextProject.category}</span>
-            </Link>
-          </div>
-
-          <div className="cs-enquiry-banner" data-r="rise" style={{ '--i': 1 } as React.CSSProperties}>
-            <div className="cs-enquiry-content">
-              <span className="eyebrow">[ START A COLLABORATION ]</span>
-              <h2 className="heading cs-enquiry-title">Ready for an enduring brand system?</h2>
-              <p className="body muted">
-                Direct founder-to-founder collaboration from initial positioning through production-ready packaging and digital applications.
-              </p>
-            </div>
-            <CTAButton href={enquiryHref} label="Start your project" />
-          </div>
-        </div>
-      </RevealRoot>
-      </>
       )}
     </article>
   );

@@ -448,6 +448,7 @@ export default function WorkHorizontal({
                               src={p.image}
                               alt={p.preview.alt}
                               className="project-card-photo"
+                              style={p.id === 'molecule' ? { objectPosition: 'center 62%' } : undefined}
                               loading="lazy"
                               decoding="async"
                             />
@@ -467,6 +468,7 @@ export default function WorkHorizontal({
                             src={p.image}
                             alt={p.preview.alt}
                             className="project-card-photo"
+                            style={p.id === 'molecule' ? { objectPosition: 'center 62%' } : undefined}
                             loading="lazy"
                             decoding="async"
                           />
@@ -483,11 +485,7 @@ export default function WorkHorizontal({
                     {p.comingSoon ? (
                       <span className="project-soon-badge mono">Coming Soon</span>
                     ) : (
-                      p.placeholder && (
-                        <span style={{ marginLeft: 6 }}>
-                          <PlaceholderTag>Concept</PlaceholderTag>
-                        </span>
-                      )
+                      p.placeholder && <PlaceholderTag>Concept</PlaceholderTag>
                     )}
                   </div>
                 </div>

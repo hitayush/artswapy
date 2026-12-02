@@ -2790,12 +2790,14 @@ html[data-theme='dark'] .intro-pillar-card {
 .project-card-frame {
   position: relative;
   width: 100%;
-  height: 68%;
+  flex: 1 1 0;
+  min-height: 0;
   background: #0d0d0c;
   overflow: clip;
 }
 @media (max-width: 899px) {
   .project-card-frame {
+    flex: none;
     height: auto;
     aspect-ratio: 16 / 10;
   }
@@ -2858,6 +2860,9 @@ html[data-theme='dark'] .intro-pillar-card {
   position: absolute;
   right: 18px;
   top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 4px 12px;
   background: rgba(14, 13, 11, 0.72);
   backdrop-filter: blur(10px);
@@ -2870,16 +2875,18 @@ html[data-theme='dark'] .intro-pillar-card {
 }
 
 .project-card-content {
-  height: 32%;
+  flex-shrink: 0;
   padding: 16px 28px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
   background: var(--card-bg, #161614);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 @media (max-width: 899px) {
   .project-card-content {
+    flex: 1;
     height: auto;
     padding: 18px 20px 22px;
     gap: 14px;
@@ -2887,7 +2894,7 @@ html[data-theme='dark'] .intro-pillar-card {
 }
 @media (min-width: 1200px) {
   .project-card-content {
-    padding: 22px 36px 26px;
+    padding: 20px 36px 24px;
   }
 }
 
@@ -2974,6 +2981,10 @@ html[data-theme='dark'] .intro-pillar-card {
   margin-top: 6px;
   max-width: 60ch;
   line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Circular Arrow Action Button */
@@ -5674,8 +5685,10 @@ html[data-theme='dark'] .clients-marquee-wrap {
 }
 
 .cs-topbar-inner {
-  width: min(100% - 2 * var(--margin), 1400px);
+  max-width: 1920px;
+  width: 100%;
   margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
   height: 100%;
   display: flex;
   align-items: center;
@@ -5688,15 +5701,22 @@ html[data-theme='dark'] .clients-marquee-wrap {
   gap: 8px;
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
   min-height: 44px;
   min-width: 44px;
   transition: color var(--t-hover) var(--ease-out);
 }
-.cs-back-link:hover {
+.cs-back-link:hover,
+.cs-brand-mark .wordmark:hover {
   color: var(--accent);
+}
+.cs-back-link:focus-visible,
+.cs-brand-mark .wordmark:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  transition: none !important;
 }
 .cs-back-link .arrow-back {
   font-size: 16px;
@@ -5713,6 +5733,40 @@ html[data-theme='dark'] .clients-marquee-wrap {
     font-size: 18px;
   }
 }
+@media (max-width: 540px) {
+  .cs-topbar-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .cs-back-link {
+    justify-content: center;
+    justify-self: start;
+  }
+  .cs-brand-mark {
+    justify-self: start;
+  }
+  .cs-topbar-action {
+    justify-self: end;
+    gap: 6px;
+  }
+  .cs-topbar-action .cta.sm {
+    min-height: 40px;
+    gap: 4px;
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .cs-topbar-action .cta.sm .arrow {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .cs-topbar-action .cta.sm {
+    display: none;
+  }
+}
 
 .cs-brand-mark .wordmark {
   font-family: var(--font-display);
@@ -5721,6 +5775,8 @@ html[data-theme='dark'] .clients-marquee-wrap {
   letter-spacing: -0.04em;
   text-transform: none;
   color: var(--ink);
+  text-decoration: none;
+  transition: color var(--t-hover) var(--ease-out);
 }
 
 /* Hero Section */
@@ -6197,10 +6253,11 @@ html[data-theme='dark'] .cs-deliverables-box {
    Softtouch Bespoke Case Study Styles (Full-Screen 100svh Storyboard)
    ========================================================================== */
 
+.cs-st-case-flow,
 .cs-softtouch-flow {
-  --project-accent: #E87124;
-  --accent: #E87124;
-  --thread: #E87124;
+  --project-accent: #ff551f;
+  --accent: var(--project-accent);
+  --thread: var(--project-accent);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -6209,7 +6266,14 @@ html[data-theme='dark'] .cs-deliverables-box {
   overflow-x: hidden;
 }
 
+.cs-softtouch-flow {
+  --project-accent: #E87124;
+  --accent: #E87124;
+  --thread: #E87124;
+}
+
 /* Studio Top Navigation Bar */
+.cs-st-case-flow .cs-topbar,
 .cs-softtouch-flow .cs-topbar {
   position: sticky;
   top: 0;
@@ -6222,6 +6286,7 @@ html[data-theme='dark'] .cs-deliverables-box {
   padding: 14px 0;
 }
 
+.cs-st-case-flow .cs-topbar-inner,
 .cs-softtouch-flow .cs-topbar-inner {
   max-width: 1920px;
   margin: 0 auto;
@@ -6231,6 +6296,8 @@ html[data-theme='dark'] .cs-deliverables-box {
   justify-content: space-between;
 }
 
+.cs-st-case-flow .cs-back-link,
+.cs-st-case-flow .wordmark,
 .cs-softtouch-flow .cs-back-link,
 .cs-softtouch-flow .wordmark {
   color: var(--ink);
@@ -6242,15 +6309,59 @@ html[data-theme='dark'] .cs-deliverables-box {
   transition: color var(--t-hover) var(--ease-out);
 }
 
+.cs-st-case-flow .cs-back-link:hover,
+.cs-st-case-flow .wordmark:hover,
 .cs-softtouch-flow .cs-back-link:hover,
 .cs-softtouch-flow .wordmark:hover {
   color: var(--accent);
 }
 
+.cs-st-case-flow .cs-topbar-action,
 .cs-softtouch-flow .cs-topbar-action {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.cs-st-mark-stage {
+  aspect-ratio: 16 / 9;
+  max-height: 76svh;
+  background: var(--surface);
+}
+
+.cs-st-mark-stage .cs-hero-mark {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.cs-st-mark-stage .cs-hero-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cs-st-deliverables-box {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: clamp(24px, 3.5vw, 44px);
+}
+
+.cs-st-detail-thumb-mark {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 22, 20, 0.12);
+}
+
+.cs-st-detail-thumb-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Common Section & Container Primitives */
@@ -6541,7 +6652,7 @@ html[data-theme='dark'] .cs-deliverables-box {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #E87124;
+  background: var(--accent);
   display: inline-block;
 }
 
@@ -6590,7 +6701,7 @@ html[data-theme='dark'] .cs-deliverables-box {
 .cs-st-cat {
   font-size: 11px;
   font-weight: 600;
-  color: #E87124;
+  color: var(--accent);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -6598,9 +6709,9 @@ html[data-theme='dark'] .cs-deliverables-box {
 .cs-st-pill {
   font-size: 10.5px;
   font-weight: 600;
-  color: #E87124;
-  background: rgba(232, 113, 36, 0.12);
-  border: 1px solid rgba(232, 113, 36, 0.28);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   letter-spacing: 0.04em;
@@ -6635,7 +6746,7 @@ html[data-theme='dark'] .cs-deliverables-box {
   display: block;
   width: 100%;
   height: 3px;
-  background: #E87124;
+  background: var(--accent);
 }
 
 .cs-st-lead-summary {
@@ -7087,6 +7198,7 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
   }
 }
 
+.cs-st-case-flow .cs-page-nav,
 .cs-softtouch-flow .cs-page-nav {
   background: var(--surface);
   border: 1px solid var(--hairline);
@@ -7100,12 +7212,16 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
   transition: border-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
+  .cs-st-case-flow .cs-page-nav:hover,
   .cs-softtouch-flow .cs-page-nav:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
   }
 }
 
+.cs-st-case-flow .cs-page-nav:focus-visible,
+.cs-st-case-flow .cs-back-link:focus-visible,
+.cs-st-case-flow .wordmark:focus-visible,
 .cs-softtouch-flow .cs-page-nav:focus-visible,
 .cs-softtouch-flow .cs-back-link:focus-visible,
 .cs-softtouch-flow .wordmark:focus-visible {
@@ -7114,6 +7230,7 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
   transition: none !important;
 }
 
+.cs-st-case-flow .nav-project-name,
 .cs-softtouch-flow .nav-project-name {
   font-family: var(--font-display);
   font-size: 18px;
@@ -7218,21 +7335,28 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
   outline-offset: 3px;
 }
 
-/* Chapter active state matches data-active */
+/* Chapter active state matches data-active (Softtouch & Molecule chapter IDs) */
 .cs-st-chapter-nav[data-active="hero"] [data-chapter-id="hero"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="intro"] [data-chapter-id="intro"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="logo-transition"] [data-chapter-id="logo-transition"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="logo-definition"] [data-chapter-id="logo-definition"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="type-palette"] [data-chapter-id="type-palette"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="logo-reveal"] [data-chapter-id="logo-reveal"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="logo"] [data-chapter-id="logo"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="big-idea"] [data-chapter-id="big-idea"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="palette"] [data-chapter-id="palette"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="graphics"] [data-chapter-id="graphics"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="collateral"] [data-chapter-id="collateral"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="packaging"] [data-chapter-id="packaging"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="solution"] [data-chapter-id="solution"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="photography"] [data-chapter-id="photography"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="applications"] [data-chapter-id="applications"] .cs-st-chapter-indicator-pip,
+.cs-st-chapter-nav[data-active="social"] [data-chapter-id="social"] .cs-st-chapter-indicator-pip,
 .cs-st-chapter-nav[data-active="closing"] [data-chapter-id="closing"] .cs-st-chapter-indicator-pip {
   background: var(--accent);
   opacity: 1;
   transform: scale(1.5);
-  box-shadow: 0 0 0 3px rgba(232, 113, 36, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 
 /* 3. Clickable zoomable images */
@@ -7257,11 +7381,11 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   max-width: 100vw;
-  max-height: 100vh;
+  max-height: 100dvh;
   margin: 0;
-  padding: 0;
+  padding: 60px clamp(16px, 3vw, 32px) 24px;
   border: none;
   background: rgba(14, 14, 14, 0.94);
   backdrop-filter: blur(16px);
@@ -7287,7 +7411,7 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
 .cs-st-lightbox-content {
   position: relative;
   max-width: 92vw;
-  max-height: 90vh;
+  max-height: calc(100dvh - 88px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7295,7 +7419,9 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
 
 .cs-st-lightbox-img {
   max-width: 92vw;
-  max-height: 88vh;
+  max-height: calc(100dvh - 96px);
+  width: auto;
+  height: auto;
   object-fit: contain;
   border-radius: 4px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
@@ -7310,10 +7436,10 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
 
 .cs-st-lightbox-close {
   position: absolute;
-  top: -48px;
+  top: -50px;
   right: 0;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -7334,6 +7460,7 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
 .cs-st-lightbox-close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+  transition-duration: 0ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
