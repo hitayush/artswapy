@@ -453,7 +453,7 @@ export default function WorkHorizontal({
                             />
                           ) : (
                             <div className="project-card-image" role="img" aria-label={p.preview.alt}>
-                              <Mark id={p.preview.mark} />
+                              {p.preview.mark ? <Mark id={p.preview.mark} /> : <span>{p.name}</span>}
                             </div>
                           )}
                         </div>
@@ -472,7 +472,7 @@ export default function WorkHorizontal({
                           />
                         ) : (
                           <div className="project-card-image" role="img" aria-label={p.preview.alt}>
-                            <Mark id={p.preview.mark} />
+                            {p.preview.mark ? <Mark id={p.preview.mark} /> : <span>{p.name}</span>}
                           </div>
                         )}
                       </div>

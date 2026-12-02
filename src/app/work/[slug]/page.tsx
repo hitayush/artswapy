@@ -10,6 +10,7 @@ import CTAButton from '@/components/primitives/CTAButton';
 import RevealRoot from '@/components/primitives/RevealRoot';
 import ThemeToggle from '@/components/primitives/ThemeToggle.client';
 import SofttouchCaseStudy from '@/components/case-studies/SofttouchCaseStudy';
+import MoleculeCaseStudy from '@/components/case-studies/MoleculeCaseStudy';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -31,11 +32,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? `${project.summary} Explore strategy, visual identity, packaging, communications, and brand applications by ArtSwapy (${site.founder}).`
     : project.summary;
 
+  const ogImage =
+    project.id === 'molecule'
+      ? '/images/projects/molecule/molecule-og-1200x630.jpg'
+      : (project.image ?? '/opengraph-image');
+
   const metadata = buildPageMetadata({
     path: `/work/${project.id}/`,
     title,
     description,
-    image: project.image ?? '/opengraph-image',
+    image: ogImage,
     imageAlt: project.preview.alt,
     type: 'article',
     keywords: [
@@ -70,8 +76,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
     notFound();
   }
 
-  const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length];
-  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const navPool = !project.comingSoon
+    ? projects.filter((p) => !p.comingSoon)
+    : projects;
+  const navIndex = Math.max(0, navPool.findIndex((p) => p.id === project.id));
+  const prevProject = navPool[(navIndex - 1 + navPool.length) % navPool.length];
+  const nextProject = navPool[(navIndex + 1) % navPool.length];
 
   const enquirySubject = `Project enquiry — inspired by ${project.name}`;
   const enquiryBody = `Hi Swapnil,\n\nI was reviewing the ${project.name} case study and want to discuss a branding project.\n\nMy business is: …\nDeliverables needed: …\nTarget timeline: …\n\nThanks!`;
@@ -100,8 +110,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
           fetchPriority="high"
         />
       )}
+      {project.id === 'molecule' && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/projects/molecule/molecule-01-hero-cups.jpg"
+          fetchPriority="high"
+        />
+      )}
       {project.id === 'softtouch' ? (
         <SofttouchCaseStudy
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+          enquiryHref={enquiryHref}
+        />
+      ) : project.id === 'molecule' ? (
+        <MoleculeCaseStudy
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}
@@ -180,7 +205,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             />
           ) : (
             <div className="cs-hero-mark" role="img" aria-label={project.preview.alt}>
-              <Mark id={project.preview.mark} />
+              {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
             </div>
           )}
         </div>
@@ -265,7 +290,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="cs-container">
           <div className="cs-mark-card" data-r="rise" style={{ '--i': 0 } as React.CSSProperties}>
             <div className="cs-mark-preview">
-              <Mark id={project.preview.mark} />
+              {project.preview.mark ? <Mark id={project.preview.mark} /> : <span>{project.name}</span>}
             </div>
             <div className="cs-mark-content">
               <span className="eyebrow">[ ICONIC VECTOR SIGNATURE ]</span>

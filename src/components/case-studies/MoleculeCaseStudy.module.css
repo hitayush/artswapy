@@ -1,0 +1,695 @@
+.page {
+  --molecule-white: #f1f2f2;
+  --molecule-ink: #161614;
+  width: 100%;
+  max-width: 100vw;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: clip;
+}
+
+/* ─── Centered Editorial Column matching PDF proportions (~1120px) ─── */
+.introSection,
+.section,
+.collabInner,
+.studyNavInner {
+  width: min(calc(100% - 2 * var(--margin)), 1120px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font: 600 10.5px/1.4 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ─── 1. Full-Bleed Edge-to-Edge Hero Media ─── */
+.heroMediaSection {
+  width: 100%;
+  background: var(--bg);
+}
+
+.heroMediaFrame {
+  width: 100%;
+}
+
+.heroImage {
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.heroImage img {
+  width: 100%;
+  max-height: 78svh;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+/* ─── 2. Intro & Metadata Strip (PDF exact hierarchy) ─── */
+.introSection {
+  padding-block: clamp(44px, 5.5vw, 76px) clamp(24px, 3.5vw, 44px);
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.introTitleCol {
+  min-width: 0;
+}
+
+.metaStack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metaSub {
+  color: var(--muted);
+  font: 600 10px/1.35 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.monumentTitle {
+  margin-top: clamp(12px, 1.6vw, 18px);
+  font: 700 clamp(54px, 9.5vw, 132px)/0.86 var(--font-display);
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+
+.introSummary {
+  max-width: 320px;
+  padding-top: 4px;
+  color: var(--ink);
+  font: 400 clamp(14px, 1.15vw, 16px)/1.55 var(--font-body);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(28px, 3.8vw, 44px);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.specs div {
+  padding: 14px 16px 15px 0;
+}
+
+.specs dt {
+  color: var(--muted);
+  font: 600 9.5px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.specs dd {
+  margin-top: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ─── Shared Editorial Section Rhythm ─── */
+.section {
+  padding-block: clamp(44px, 6vw, 84px);
+  border-top: 1px solid var(--hairline);
+}
+
+.introSection + .section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.splitHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 56px);
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.sectionTitle {
+  margin-top: 8px;
+  font: 700 clamp(28px, 3.8vw, 48px)/1.04 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+
+.splitLead {
+  align-self: end;
+  max-width: 500px;
+  color: var(--muted);
+  font: 400 clamp(14px, 1.1vw, 15.5px)/1.65 var(--font-body);
+}
+
+/* ─── Figures & Interactive Lightbox Buttons ─── */
+.figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 2px;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.imageButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.imageButton img {
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .imageButton:hover img {
+    transform: scale(1.014);
+  }
+}
+
+.imageButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  transition-duration: 0ms;
+}
+
+.brandArt {
+  background: var(--surface);
+}
+
+.photoArt {
+  background: var(--surface);
+}
+
+/* ─── 3. Logo Pair & Editorial Notes ─── */
+.twoImages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.logoCopyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 36px);
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.bodyCopy {
+  color: var(--muted);
+  font: 400 clamp(13.5px, 1.05vw, 14.5px)/1.65 var(--font-body);
+}
+
+/* ─── 4. Big Idea — Periodic-Table Principle Cards (PDF style) ─── */
+.principlesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.principleCard {
+  padding: clamp(18px, 2.2vw, 24px);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+
+.elementTile {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 5px 7px;
+  border: 1px solid var(--hairline-bold);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.elementNumber {
+  font: 600 8.5px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.elementSymbol {
+  font: 700 17px/1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.principleCard h3 {
+  margin-top: 16px;
+  font: 700 17px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.principleCard p {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 400 13.5px/1.55 var(--font-body);
+}
+
+/* ─── 5. Proportional Palette Bar + Full-Bleed Interior Wall ─── */
+.paletteBar {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  margin-top: clamp(12px, 1.5vw, 18px);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.paletteSegment {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  color: #ffffff;
+  font: 600 9.5px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.paletteSegmentDark {
+  color: var(--molecule-ink);
+}
+
+.fullBleedSection {
+  width: 100%;
+  background: var(--molecule-ink);
+}
+
+.fullBleedFigure {
+  width: 100%;
+  border-radius: 0;
+  background: var(--molecule-ink);
+}
+
+.fullBleedFigure img {
+  width: 100%;
+  max-height: 76svh;
+  object-fit: cover;
+}
+
+/* ─── 7. Collateral Bento Grid (PDF sequence) ─── */
+.collateralTopGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.4vw, 16px);
+  align-items: stretch;
+}
+
+.collateralPrimary {
+  display: flex;
+  background: var(--surface);
+}
+
+.collateralPrimary .imageButton {
+  height: 100%;
+}
+
+.collateralPrimary img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.collateralStack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.collateralBottomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+/* ─── 8. Challenge / Solution + Lab Manual & Naming Table ─── */
+.narrativeBlock + .narrativeBlock {
+  padding-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--hairline);
+}
+
+.manualNamingGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: clamp(18px, 2.6vw, 32px);
+}
+
+.namingTable {
+  margin: 0;
+  border-top: 1px solid var(--hairline-bold);
+}
+
+.namingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.namingRow dt {
+  color: var(--muted);
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.namingRow dd {
+  margin: 0;
+  color: var(--ink);
+  font: 600 14px/1.35 var(--font-display);
+  text-align: right;
+}
+
+/* ─── 9. Photography 4-up Portrait Grid ─── */
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 16px);
+}
+
+/* ─── 11. Social Grid Presentation (centered per PDF) ─── */
+.socialFigure {
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--surface);
+}
+
+/* ─── 12. Full-Bleed Dark Collaboration Band (exact PDF match) ─── */
+.collabBand {
+  width: 100%;
+  background: #161614;
+  color: #f6f4ef;
+  padding-block: clamp(56px, 7.5vw, 108px);
+}
+
+.collabContent {
+  max-width: 680px;
+}
+
+.collabTitle {
+  margin-top: 14px;
+  font: 700 clamp(32px, 4.8vw, 58px)/1.02 var(--font-display);
+  letter-spacing: -0.045em;
+  color: #f6f4ef;
+}
+
+.collabBody {
+  margin-top: 16px;
+  max-width: 520px;
+  color: rgba(246, 244, 239, 0.72);
+  font: 400 clamp(14.5px, 1.15vw, 16px)/1.6 var(--font-body);
+}
+
+.collabAction {
+  margin-top: 28px;
+}
+
+/* ─── 13. Study Pagination Strip (PDF Previous Study / All Work bar) ─── */
+.studyNavBand {
+  width: 100%;
+  background: var(--bg);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.studyNavInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding-block: clamp(24px, 3vw, 36px);
+}
+
+.studyNavItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.studyNavRight {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.studyNavKicker {
+  color: var(--muted);
+  font: 600 10px/1.3 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.studyNavTitle {
+  font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  transition: color var(--t-ui) var(--ease-out);
+}
+
+.studyNavMeta {
+  color: var(--muted);
+  font: 500 10.5px/1.35 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studyNavItem:hover .studyNavTitle {
+    color: var(--accent);
+  }
+}
+
+.studyNavItem:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+  transition-duration: 0ms;
+}
+
+/* ─── Accessible Lightbox Dialog ─── */
+.lightbox {
+  width: min(94vw, 1440px);
+  max-width: none;
+  max-height: 92svh;
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--hairline-bold);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(12, 12, 10, 0.88);
+}
+
+.lightboxContent {
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.lightboxContent img {
+  width: 100%;
+  max-height: calc(92svh - 96px);
+  object-fit: contain;
+}
+
+.lightboxContent p {
+  justify-self: start;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lightboxContent form {
+  width: 100%;
+}
+
+.lightboxClose {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+  font: 600 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lightboxClose span {
+  color: var(--accent);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.lightboxClose:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  transition-duration: 0ms;
+}
+
+/* ─── Responsive Breakpoints ─── */
+@media (max-width: 900px) {
+  .introGrid,
+  .splitHeader,
+  .manualNamingGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .introSummary,
+  .splitLead {
+    max-width: 62ch;
+  }
+
+  .principlesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .collateralTopGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .collateralPrimary img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .collateralStack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .photoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .specs div:nth-child(2n) {
+    padding-left: 14px;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .specs div:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .twoImages,
+  .logoCopyGrid,
+  .collateralStack,
+  .collateralBottomGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paletteBar {
+    flex-direction: column;
+  }
+
+  .paletteSegment {
+    min-height: 34px;
+  }
+
+  .studyNavInner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .studyNavRight {
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+@media (max-width: 540px) {
+  .page :global(.cs-topbar-inner) {
+    width: calc(100% - 2 * var(--margin));
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .page :global(.cs-back-link) {
+    position: static;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    justify-self: start;
+  }
+  .page :global(.cs-back-link span:last-child) {
+    display: none;
+  }
+  .page :global(.cs-brand-mark) {
+    position: static;
+    justify-self: start;
+    transform: none;
+  }
+  .page :global(.cs-topbar-action) {
+    position: static;
+    justify-self: end;
+    gap: 6px;
+  }
+  .page :global(.cs-topbar-action .cta.sm) {
+    min-height: 40px;
+    gap: 4px;
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .page :global(.cs-topbar-action .cta.sm .arrow) {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .page :global(.cs-topbar-action .cta.sm) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    scroll-behavior: auto !important;
+  }
+  .imageButton img {
+    transition: none !important;
+  }
+}

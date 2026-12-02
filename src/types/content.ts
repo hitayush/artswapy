@@ -11,6 +11,51 @@ export interface MailtoTemplate {
 
 export type MarkId = 'softtouch' | 'aaranya' | 'common' | 'habit' | 'kavita' | 'dhara';
 
+export interface MoleculeImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface MoleculeCaseStudyContent {
+  heroImage: MoleculeImage;
+  specs: { label: string; value: string }[];
+  logoStory: { heading: string; paragraphs: string[]; images: MoleculeImage[] };
+  bigIdea: {
+    heading: string;
+    body: string;
+    principles: { symbol: string; number: string; name: string; detail: string }[];
+  };
+  typePalette: {
+    heading: string;
+    body: string;
+    image: MoleculeImage;
+    interiorImage: MoleculeImage;
+    colors: { name: string; hex: string; share: number; label: string; darkText?: boolean }[];
+  };
+  graphicSystem: { heading: string; body: string; image: MoleculeImage };
+  collateral: {
+    heading: string;
+    body: string;
+    primaryImage: MoleculeImage;
+    stackedImages: MoleculeImage[];
+    bottomImages: MoleculeImage[];
+  };
+  challenge: { heading: string; body: string };
+  solution: {
+    heading: string;
+    body: string;
+    periodicImage: MoleculeImage;
+    manualImage: MoleculeImage;
+    naming: { label: string; value: string }[];
+  };
+  photography: { heading: string; body: string; images: MoleculeImage[] };
+  applications: { heading: string; body: string; image: MoleculeImage };
+  social: { heading: string; body: string; image: MoleculeImage };
+  collaboration: { heading: string; body: string };
+}
+
 export interface CaseStudyPillar {
   title: string;
   summary: string;
@@ -41,7 +86,7 @@ export interface Project {
   summary: string;
   image?: string;
   placeholder: boolean;
-  preview: { alt: string; mark: MarkId };
+  preview: { alt: string; mark?: MarkId };
   href?: string;
   comingSoon?: boolean;
   theme?: {

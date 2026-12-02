@@ -1185,11 +1185,19 @@ export default function SofttouchCaseStudy({
 
           {/* Project Prev/Next Navigation Controls */}
           <div className="cs-pagination-nav-bar" data-st-card>
-            <Link href={prevProject.href ?? `/work/${prevProject.id}/`} className="cs-page-nav cs-nav-prev" data-st-item>
-              <span className="small mono muted">← Previous Study</span>
-              <strong className="nav-project-name">{prevProject.name}</strong>
-              <span className="small muted">{prevProject.category}</span>
-            </Link>
+            {prevProject.id !== nextProject.id ? (
+              <Link href={prevProject.href ?? `/work/${prevProject.id}/`} className="cs-page-nav cs-nav-prev" data-st-item>
+                <span className="small mono muted">← Previous Study</span>
+                <strong className="nav-project-name">{prevProject.name}</strong>
+                <span className="small muted">{prevProject.category}</span>
+              </Link>
+            ) : (
+              <Link href="/#work" className="cs-page-nav cs-nav-prev" data-st-item>
+                <span className="small mono muted">← All Work</span>
+                <strong className="nav-project-name">Studio</strong>
+                <span className="small muted">Back to ArtSwapy</span>
+              </Link>
+            )}
 
             <Link href={nextProject.href ?? `/work/${nextProject.id}/`} className="cs-page-nav cs-nav-next" data-st-item>
               <span className="small mono muted">Next Study →</span>
