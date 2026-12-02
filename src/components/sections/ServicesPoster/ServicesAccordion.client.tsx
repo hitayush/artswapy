@@ -44,6 +44,25 @@ export default function ServicesAccordion({ services }: { services: Service[] })
     scrollToHash('#contact');
   };
 
+  const handleRowKeyDown = (index: number, serviceId: string, e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'Escape' && open === serviceId) {
+      e.preventDefault();
+      setOpen(null);
+      return;
+    }
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowDown') nextIndex = (index + 1) % services.length;
+    else if (e.key === 'ArrowUp') nextIndex = (index - 1 + services.length) % services.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = services.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const targetBtn = document.getElementById(`svc-btn-${services[nextIndex].id}`);
+      targetBtn?.focus();
+    }
+  };
+
   return (
     <ul className="services-list">
       {services.map((s, i) => {
@@ -74,6 +93,7 @@ export default function ServicesAccordion({ services }: { services: Service[] })
                   playSfx('drawer');
                   setOpen((prev) => (prev === s.id ? null : s.id));
                 }}
+                onKeyDown={(e) => handleRowKeyDown(i, s.id, e)}
                 onFocus={(e) => setInstant(e.currentTarget.matches(':focus-visible') ? s.id : null)}
                 onBlur={() => setInstant(null)}
               >

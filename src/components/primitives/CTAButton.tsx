@@ -12,6 +12,7 @@ export default function CTAButton({
   noArrow = false,
   block = false,
   primaryAction = false,
+  bookingTrigger = false,
   ariaLabel
 }: {
   href: string;
@@ -20,6 +21,7 @@ export default function CTAButton({
   noArrow?: boolean;
   block?: boolean;
   primaryAction?: boolean;
+  bookingTrigger?: boolean;
   ariaLabel?: string;
 }) {
   const chars = Array.from(label);
@@ -28,6 +30,8 @@ export default function CTAButton({
       href={href}
       className={`cta ${size === 'sm' ? 'sm' : ''} ${noArrow ? 'no-arrow' : ''} ${block ? 'block' : ''}`.trim()}
       data-primary-action={primaryAction ? '' : undefined}
+      data-strategy-trigger={bookingTrigger ? '' : undefined}
+      aria-haspopup={bookingTrigger ? 'dialog' : undefined}
       aria-label={ariaLabel ?? label}
     >
       <span className="label" aria-hidden="true">

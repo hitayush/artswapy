@@ -178,7 +178,7 @@ export default function HeaderClient({ name, nav, cta, mailto, address, template
         <div className="header-actions">
           <ThemeToggle />
           <span className="header-cta">
-            <CTAButton href={mailto} label={cta} size="sm" />
+            <CTAButton href={mailto} label={cta} size="sm" bookingTrigger />
           </span>
           <button
             ref={triggerRef}
@@ -216,7 +216,7 @@ export default function HeaderClient({ name, nav, cta, mailto, address, template
               <span className="eyebrow">Appearance</span>
               <ThemeToggle showLabel />
             </div>
-            <CTAButton href={mailto} label={cta} block />
+            <CTAButton href={mailto} label={cta} block bookingTrigger />
             <CopyEmail address={address} variant="button" template={template} />
           </div>
         </div>

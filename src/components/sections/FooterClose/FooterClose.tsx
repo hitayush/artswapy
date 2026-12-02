@@ -89,7 +89,8 @@ export default function FooterClose() {
       className="footer"
       aria-label="Site footer and contact details"
       data-inverse-section=""
-      rootMargin="0px 0px -5% 0px"
+      rootMargin="0px 0px 80px 0px"
+      threshold={0.01}
     >
       <div className="footer-top grid12">
         {/* Top Left: Closing CTA */}
@@ -116,6 +117,7 @@ export default function FooterClose() {
               href={ctaDestination}
               label={contact.cta}
               primaryAction
+              bookingTrigger
             />
           </div>
         </div>

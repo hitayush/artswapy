@@ -552,7 +552,7 @@ export default function WorkHorizontal({
                 <p className="body muted work-h-outro-body">{nextStep.body}</p>
               </div>
               <div className="work-h-outro-action">
-                <CTAButton href="#contact" label={nextStep.button} />
+                <CTAButton href="#contact" label={nextStep.button} bookingTrigger />
               </div>
             </div>
           </article>

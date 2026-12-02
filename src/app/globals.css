@@ -161,12 +161,6 @@ img, svg { display: block; max-width: 100%; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-.skip-link {
-  position: fixed; top: 8px; left: 8px; z-index: 100;
-  background: var(--ink); color: var(--bg); padding: 12px 16px;
-  transform: translateY(-200%);
-}
-.skip-link:focus-visible { transform: none; }
 
 /* ---------- Type ---------- */
 .display { font-family: var(--font-display); font-weight: 700; text-transform: none; }
@@ -2829,12 +2823,15 @@ html[data-theme='dark'] .intro-pillar-card {
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 900ms var(--ease-soft);
+  transition: transform 600ms var(--ease-soft);
 }
 @media (hover: hover) and (pointer: fine) {
-  .work-h-project-card:hover .project-card-photo {
-    transform: scale(1.035);
+  .work-h-project-card:not(.card-coming-soon):hover .project-card-photo {
+    transform: scale(1.03);
   }
+}
+.work-h-project-card:not(.card-coming-soon):focus-within .project-card-photo {
+  transform: scale(1.03);
 }
 .project-card-image {
   position: absolute;
@@ -3009,13 +3006,25 @@ html[data-theme='dark'] .intro-pillar-card {
     font-size: 26px;
   }
 }
+.circle-arrow {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
 @media (hover: hover) and (pointer: fine) {
+  .work-h-project-card:not(.card-coming-soon):hover .project-circle-btn,
   .project-circle-btn:hover {
     background: var(--accent);
     color: var(--on-accent);
-    transform: scale(1.1) rotate(45deg);
-    box-shadow: 0 8px 24px rgba(255, 85, 31, 0.55);
+    transform: scale(1.05);
   }
+  .work-h-project-card:not(.card-coming-soon):hover .project-circle-btn .circle-arrow,
+  .project-circle-btn:hover .circle-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+.project-circle-btn:focus-visible .circle-arrow {
+  transform: translate(2px, -2px);
+  transition-duration: 0ms;
 }
 .project-circle-btn:active {
   transform: scale(0.95);
@@ -3585,18 +3594,26 @@ html[data-theme='dark'] .svc[data-open='true'] {
   .svc-action-link:hover {
     border-color: var(--accent);
     color: var(--accent);
-    gap: 12px;
   }
 }
 
 .svc-action-arrow {
   font-size: 16px;
-  transition: transform 200ms var(--ease-out);
+  transition: transform 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .svc-action-link:hover .svc-action-arrow {
-    transform: translate(2px, -2px);
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-drawer,
+  .svc-drawer-card,
+  .svc-action-arrow {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -5252,6 +5269,30 @@ html[data-theme='dark'] .clients-marquee-wrap {
   background: #171714;
 }
 
+/* ---------- Restrained Footer Reveal & Tactile CTA Feedback ---------- */
+.js .footer[data-reveal] [data-r='rise'] {
+  transform: translateY(10px);
+  transition: opacity 360ms var(--ease-out) calc(var(--i, 0) * 40ms),
+    transform 360ms var(--ease-out) calc(var(--i, 0) * 40ms);
+}
+.js .footer[data-reveal] [data-r='lines'] > span {
+  transform: translateY(22%);
+  opacity: 0;
+  transition: opacity 360ms var(--ease-out) calc(var(--i, 0) * 45ms),
+    transform 380ms var(--ease-out) calc(var(--i, 0) * 45ms);
+}
+.js .footer[data-reveal][data-in] [data-r='lines'] > span {
+  transform: translateY(0);
+  opacity: 1;
+}
+.cta:active {
+  transform: scale(0.98);
+  transition: transform 90ms var(--ease-out);
+}
+.cta:focus-visible {
+  transition-duration: 0ms;
+}
+
 /* ---------- Footer close ---------- */
 .footer {
   position: relative;
@@ -6309,11 +6350,23 @@ html[data-theme='dark'] .cs-deliverables-box {
   transition: color var(--t-hover) var(--ease-out);
 }
 
-.cs-st-case-flow .cs-back-link:hover,
-.cs-st-case-flow .wordmark:hover,
-.cs-softtouch-flow .cs-back-link:hover,
-.cs-softtouch-flow .wordmark:hover {
-  color: var(--accent);
+.cs-st-case-flow .cs-back-link .arrow-back,
+.cs-softtouch-flow .cs-back-link .arrow-back {
+  display: inline-block;
+  transition: transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-st-case-flow .cs-back-link:hover,
+  .cs-st-case-flow .wordmark:hover,
+  .cs-softtouch-flow .cs-back-link:hover,
+  .cs-softtouch-flow .wordmark:hover {
+    color: var(--accent);
+  }
+  .cs-st-case-flow .cs-back-link:hover .arrow-back,
+  .cs-softtouch-flow .cs-back-link:hover .arrow-back {
+    transform: translateX(-3px);
+  }
 }
 
 .cs-st-case-flow .cs-topbar-action,

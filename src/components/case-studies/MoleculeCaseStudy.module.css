@@ -56,24 +56,11 @@
   will-change: transform, opacity;
 }
 
-.brandRevealMark {
-  clip-path: inset(34% 55.2% 34% 30.8%);
-  transform-origin: 37.8% 50%;
-}
-
 .brandRevealWordmark {
   clip-path: inset(0% 0% 0% 0%);
 }
 
-.brandRevealLight {
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .brandRevealMark,
-  .brandRevealLight {
-    opacity: 0 !important;
-  }
   .brandRevealWordmark {
     opacity: 1 !important;
     clip-path: inset(0% 0% 0% 0%) !important;

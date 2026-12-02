@@ -145,66 +145,27 @@ export default function MoleculeCaseStudy({
           );
         }
 
-        /* 1b. Merged Full-Width Molecule Green → White Scroll-Driven Brand Reveal
-               Phase 1: Molecule hexagon mark animates first, then complete white wordmark expands on lab green
-               Phase 2: Smooth dual-layer crossfade from Lab Green (#4D6447) + white logo to White (#F1F2F2) + green logo */
+        /* 1b. Single-layered solid white Molecule logo reveal on lab green (no color shift or duplicate layer) */
         const logoRevealStage = root.querySelector<HTMLElement>('[data-mol-reveal-stage]');
-        const logoMarkLayer = logoRevealStage?.querySelector<HTMLElement>('[data-mol-mark-layer]');
         const logoWordmarkLayer = logoRevealStage?.querySelector<HTMLElement>('[data-mol-wordmark-layer]');
-        const logoLightLayer = logoRevealStage?.querySelector<HTMLElement>('[data-mol-light-layer]');
 
-        if (logoRevealStage && logoMarkLayer && logoWordmarkLayer && logoLightLayer) {
-          gsap.set(logoMarkLayer, { opacity: 0, scale: 0.78, y: 16 });
-          gsap.set(logoWordmarkLayer, {
-            clipPath: 'inset(0% 55.2% 0% 30.8%)',
-            opacity: 0
-          });
-          gsap.set(logoLightLayer, { opacity: 0 });
-
-          // Phase 1: Mark-first → complete white wordmark on lab green
-          const revealTL = gsap.timeline({
-            scrollTrigger: {
-              trigger: logoRevealStage,
-              start: 'top 72%',
-              end: 'top 28%',
-              scrub: 0.45,
-              fastScrollEnd: true
+        if (logoRevealStage && logoWordmarkLayer) {
+          gsap.fromTo(
+            logoWordmarkLayer,
+            { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.02 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              scale: 1,
+              ease: 'art.inOut',
+              scrollTrigger: {
+                trigger: logoRevealStage,
+                start: 'top 76%',
+                end: 'top 22%',
+                scrub: 0.45,
+                fastScrollEnd: true
+              }
             }
-          });
-
-          revealTL
-            .to(
-              logoMarkLayer,
-              { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: 'art.out' },
-              0
-            )
-            .set(logoWordmarkLayer, { opacity: 1 }, 0.34)
-            .to(
-              logoWordmarkLayer,
-              {
-                clipPath: 'inset(0% 0% 0% 0%)',
-                duration: 0.66,
-                ease: 'art.inOut'
-              },
-              0.34
-            );
-
-          // Phase 2: Lab Green → Clean White dual-layer crossfade (exact Softtouch timing)
-          const transitionTL = gsap.timeline({
-            scrollTrigger: {
-              trigger: logoRevealStage,
-              start: 'top 15%',
-              end: 'bottom 52%',
-              scrub: 0.5,
-              fastScrollEnd: true
-            }
-          });
-
-          transitionTL
-            .to(logoRevealStage, { backgroundColor: '#f1f3f2', ease: 'none' }, 0)
-            .to(logoMarkLayer, { opacity: 0, ease: 'none' }, 0)
-            .to(logoWordmarkLayer, { opacity: 0, ease: 'none' }, 0)
-            .to(logoLightLayer, { opacity: 1, ease: 'none' }, 0);
+          );
         }
 
         /* 2. Editorial cards & section reveals (matches Softtouch choreography) */
@@ -293,7 +254,7 @@ export default function MoleculeCaseStudy({
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         const allAnimated = root.querySelectorAll(
-          '.cs-st-hero-img, [data-mol-reveal-stage], [data-mol-mark-layer], [data-mol-wordmark-layer], [data-mol-light-layer], [data-st-media], [data-st-card], [data-st-thread], [data-st-item]'
+          '.cs-st-hero-img, [data-mol-wordmark-layer], [data-st-media], [data-st-card], [data-st-thread], [data-st-item]'
         );
         gsap.set(allAnimated, { clearProps: 'all' });
       });
@@ -418,50 +379,25 @@ export default function MoleculeCaseStudy({
         </section>
 
         {/* =========================================================================
-            3. Merged Full-Width Green → White Scroll-Driven Logo Transition
-               Uses supplied molecule-02-logo-white-on-green.jpg & molecule-03-logo-green-on-grey.jpg
-               unchanged: Molecule hexagon mark first, then full white wordmark on lab green,
-               then smooth scroll crossfade to green wordmark on clean white.
+            3. Full-Width Solid White Molecule Logo Reveal on Lab Green
+               Single-layered supplied molecule-02-logo-white-on-green.jpg — stays
+               crisp solid white with its hexagon lattice throughout scroll.
             ========================================================================= */}
         <section
           id="logo"
           className={`cs-st-sec ${styles.brandRevealStage}`}
           data-chapter="logo"
           data-mol-reveal-stage
-          aria-label="Molecule Coffee Co. green and white scroll-driven brand reveal"
+          aria-label="Molecule Coffee Co. white logo reveal on lab green"
         >
           <div className={styles.brandRevealInner}>
-            {/* Layer 1: Molecule hexagon mark + branching atoms on lab green (animated first) */}
             <img
               src="/images/projects/molecule/molecule-02-logo-white-on-green.jpg"
-              alt=""
-              aria-hidden="true"
-              width={1600}
-              height={1000}
-              className={`${styles.brandRevealImg} ${styles.brandRevealMark}`}
-              data-mol-mark-layer
-              loading="eager"
-              decoding="async"
-            />
-            {/* Layer 2: Complete white Molecule Coffee Co. wordmark on lab green */}
-            <img
-              src="/images/projects/molecule/molecule-02-logo-white-on-green.jpg"
-              alt="Molecule Coffee Co. white wordmark with carbon-ring hexagon mark on lab green"
+              alt="Molecule Coffee Co. solid white wordmark with carbon-ring hexagon mark on lab green"
               width={1600}
               height={1000}
               className={`${styles.brandRevealImg} ${styles.brandRevealWordmark}`}
               data-mol-wordmark-layer
-              loading="eager"
-              decoding="async"
-            />
-            {/* Layer 3: Positive green Molecule Coffee Co. wordmark on clean white (crossfade target) */}
-            <img
-              src="/images/projects/molecule/molecule-03-logo-green-on-grey.jpg"
-              alt="Molecule Coffee Co. lab green wordmark on clean white ground"
-              width={1600}
-              height={1000}
-              className={`${styles.brandRevealImg} ${styles.brandRevealLight}`}
-              data-mol-light-layer
               loading="eager"
               decoding="async"
             />
