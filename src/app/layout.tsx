@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-    shortcut: ['/favicon.svg']
+    icon: [{ url: '/favicon.png', sizes: '192x192', type: 'image/png' }],
+    shortcut: ['/favicon.png']
   }
 };
 
