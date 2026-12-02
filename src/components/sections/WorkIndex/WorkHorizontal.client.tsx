@@ -109,7 +109,7 @@ export default function WorkHorizontal({
             fastScrollEnd: true,
             onUpdate: (self) => {
               if (progressRef.current) {
-                progressRef.current.style.width = `${Math.round(self.progress * 100)}%`;
+                progressRef.current.style.transform = `scaleX(${self.progress})`;
               }
             }
           }

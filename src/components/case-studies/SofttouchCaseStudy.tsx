@@ -82,11 +82,22 @@ export default function SofttouchCaseStudy({
     };
   }, [closeLightbox]);
 
-  /* Handle image click for lightbox */
+  /* Handle image click or keyboard activation for lightbox */
   const handleImageClick = useCallback(
     (e: React.MouseEvent<HTMLImageElement>) => {
       const img = e.currentTarget;
       openLightbox(img.src, img.alt);
+    },
+    [openLightbox]
+  );
+
+  const handleImageKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLImageElement>) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const img = e.currentTarget;
+        openLightbox(img.src, img.alt);
+      }
     },
     [openLightbox]
   );
@@ -580,6 +591,9 @@ export default function SofttouchCaseStudy({
             loading="eager"
             fetchPriority="high"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -705,6 +719,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
           <div className="cs-st-panel-cell cs-st-cell-palette" data-st-media="col">
@@ -716,6 +733,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
         </div>
@@ -781,6 +801,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-collateral-img cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
           <div className="cs-st-panel-cell cs-st-cell-flask" data-st-media="col">
@@ -792,6 +815,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-collateral-img cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
           <div className="cs-st-panel-cell cs-st-cell-usb" data-st-media="col">
@@ -803,6 +829,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-collateral-img cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
         </div>
@@ -826,6 +855,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-apparel-img cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -848,6 +880,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-campaign-img cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -900,6 +935,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-img-natural cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -922,6 +960,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-img-natural cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -947,6 +988,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
           <div className="cs-st-panel-cell cs-st-cell-range-right" data-st-media="col">
@@ -958,6 +1002,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
         </div>
@@ -1007,6 +1054,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
           <div className="cs-st-panel-cell cs-st-cell-collateral-right" data-st-media="col">
@@ -1018,6 +1068,9 @@ export default function SofttouchCaseStudy({
               className="cs-st-img-natural cs-st-clickable-img"
               loading="lazy"
               onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
             />
           </div>
         </div>
@@ -1041,6 +1094,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-img-natural cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>
@@ -1067,6 +1123,9 @@ export default function SofttouchCaseStudy({
                   loading="lazy"
                   data-st-thumb
                   onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
                 />
               </div>
               <div className="cs-st-detail-content">
@@ -1099,6 +1158,9 @@ export default function SofttouchCaseStudy({
             className="cs-st-img-natural cs-st-clickable-img"
             loading="lazy"
             onClick={handleImageClick}
+            onKeyDown={handleImageKeyDown}
+            role="button"
+            tabIndex={0}
           />
         </div>
       </section>

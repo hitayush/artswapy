@@ -4,6 +4,31 @@ import TextLink from '@/components/primitives/TextLink';
 import { contact, navLinks, site } from '@/content/site';
 import { mailto } from '@/lib/mailto';
 
+const getSocial = (id: 'instagram' | 'youtube' | 'linkedin') =>
+  site.socials.find((s) => s.id === id);
+
+const SOCIAL_ICONS: Record<'instagram' | 'youtube' | 'linkedin', React.ReactNode> = {
+  instagram: (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  ),
+  youtube: (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  ),
+};
+
 const CONTACT_ICONS = [
   {
     id: 'email',
@@ -39,43 +64,19 @@ const CONTACT_ICONS = [
       </svg>
     ),
   },
-  {
-    id: 'instagram',
-    title: `Instagram: ${site.socials.find((s) => s.id === 'instagram')?.handle ?? '@art_swapy'}`,
-    href: site.socials.find((s) => s.id === 'instagram')?.href ?? 'https://www.instagram.com/art_swapy/',
-    external: true,
-    icon: (
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-      </svg>
-    ),
-  },
-  {
-    id: 'youtube',
-    title: 'YouTube: @artswapy',
-    href: 'https://youtube.com/@artswapy',
-    external: true,
-    icon: (
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'linkedin',
-    title: 'LinkedIn: Swapnil Gathibandhe',
-    href: 'https://linkedin.com/in/swapnil-gathibandhe',
-    external: true,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect width="4" height="12" x="2" y="9" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-  },
+  ...(['instagram', 'youtube', 'linkedin'] as const)
+    .map((id) => {
+      const social = getSocial(id);
+      if (!social?.href) return null;
+      return {
+        id: social.id,
+        title: `${social.label}: ${social.handle}`,
+        href: social.href,
+        external: true,
+        icon: SOCIAL_ICONS[id],
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null),
 ];
 
 export default function FooterClose() {

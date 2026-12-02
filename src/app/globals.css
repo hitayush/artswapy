@@ -3186,10 +3186,12 @@ html[data-theme='dark'] .intro-pillar-card {
   left: 0;
   top: 0;
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   background: var(--accent);
   box-shadow: 0 0 12px rgba(255, 85, 31, 0.6);
-  transition: width 80ms ease-out;
+  transition: transform 80ms ease-out;
 }
 
 /* Reduced motion accessibility mode */
@@ -7237,6 +7239,11 @@ html[data-theme='dark'] .cs-softtouch-flow .cs-st-detail-card .cs-st-detail-p {
 .cs-st-clickable-img {
   cursor: zoom-in;
   transition: filter var(--t-ui) var(--ease-out);
+}
+.cs-st-clickable-img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  transition-duration: 0ms;
 }
 
 @media (hover: hover) and (pointer: fine) {

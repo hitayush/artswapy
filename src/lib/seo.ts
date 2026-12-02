@@ -61,7 +61,7 @@ export function canonicalUrl(path = '/'): string {
     }
     return path;
   }
-  const normalized = path.startsWith('/') ? path : `/${path}`;
+  const normalized = encodeURI(path.startsWith('/') ? path : `/${path}`);
   const isSpecialFile = /^\/(?:opengraph-image|twitter-image)/i.test(normalized);
   const hasExtension = /\.[a-z0-9]+$/i.test(normalized);
   if (isSpecialFile || hasExtension) {

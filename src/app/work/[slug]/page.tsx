@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? `${project.summary} Explore strategy, visual identity, packaging, communications, and brand applications by ArtSwapy (${site.founder}).`
     : project.summary;
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     path: `/work/${project.id}/`,
     title,
     description,
@@ -47,6 +47,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...SITE_KEYWORDS
     ]
   });
+
+  if (project.comingSoon || project.placeholder) {
+    return {
+      ...metadata,
+      robots: {
+        index: false,
+        follow: true
+      }
+    };
+  }
+
+  return metadata;
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -84,7 +96,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <link
           rel="preload"
           as="image"
-          href="/images/projects/softtouch/softtouch case study-02.jpg"
+          href={encodeURI('/images/projects/softtouch/softtouch case study-02.jpg')}
           fetchPriority="high"
         />
       )}

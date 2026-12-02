@@ -7,7 +7,9 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const projectEntries: MetadataRoute.Sitemap = projects.map((p) => ({
+  const publishedProjects = projects.filter((p) => !p.comingSoon && !p.placeholder);
+
+  const projectEntries: MetadataRoute.Sitemap = publishedProjects.map((p) => ({
     url: canonicalUrl(`/work/${p.id}/`),
     images: p.image ? [canonicalUrl(p.image)] : undefined,
     lastModified: now,
@@ -20,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: canonicalUrl('/'),
       images: [
         canonicalUrl(hero.portrait.src),
-        ...projects.filter((p) => Boolean(p.image)).map((p) => canonicalUrl(p.image!))
+        ...publishedProjects.filter((p) => Boolean(p.image)).map((p) => canonicalUrl(p.image!))
       ],
       lastModified: now,
       changeFrequency: 'weekly',

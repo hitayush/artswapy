@@ -50,7 +50,7 @@ export const site = {
       id: 'linkedin',
       label: 'LinkedIn',
       handle: 'Swapnil Gathibandhe',
-      href: ''
+      href: 'https://linkedin.com/in/swapnil-gathibandhe'
     }
   ] satisfies SocialLink[],
   credits: {
