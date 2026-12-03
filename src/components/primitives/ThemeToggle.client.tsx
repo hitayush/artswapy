@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { playSfx } from '@/lib/audio/sfx';
 
 export type ThemeMode = 'light' | 'dark';
@@ -41,6 +41,7 @@ export default function ThemeToggle({
   variant = 'pill',
   labelPosition = 'right'
 }: ThemeToggleProps) {
+  const btnId = useId();
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [mounted, setMounted] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -168,21 +169,22 @@ export default function ThemeToggle({
 
   if (variant === 'circle') {
     const textLabel = (
-      <span
+      <label
+        htmlFor={btnId}
         className="hero-theme-label mono hide-mobile"
-        onClick={handleToggle}
         title={tooltipTitle}
         aria-hidden="true"
       >
         <span className="hero-theme-label-light">Light mode</span>
         <span className="hero-theme-label-dark">Dark mode</span>
-      </span>
+      </label>
     );
 
     return (
       <>
         {showLabel && labelPosition === 'left' && textLabel}
         <button
+          id={btnId}
           ref={btnRef}
           type="button"
           className={`hero-theme-toggle ${className}`.trim()}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { initSfx, isSfxMuted, registerUserGesture, toggleSfx } from '@/lib/audio/sfx';
 
 export type SoundToggleVariant = 'pill' | 'circle';
@@ -18,6 +18,7 @@ export default function SoundToggle({
   variant = 'pill',
   labelPosition = 'right'
 }: SoundToggleProps) {
+  const btnId = useId();
   const [mounted, setMounted] = useState(false);
   const [muted, setMuted] = useState(false);
 
@@ -51,22 +52,23 @@ export default function SoundToggle({
 
   if (variant === 'circle') {
     const textLabel = (
-      <span
+      <label
+        htmlFor={btnId}
         className="hero-sound-label mono hide-mobile"
-        onClick={handleClick}
         title={label}
         aria-hidden="true"
       >
         <span className="hero-sound-label-text">
           SFX: <strong className="hero-sound-state">{isSoundActive ? 'ON' : 'OFF'}</strong>
         </span>
-      </span>
+      </label>
     );
 
     return (
       <div className="hero-sound-control-group">
         {showLabel && labelPosition === 'left' && textLabel}
         <button
+          id={btnId}
           type="button"
           className={`hero-sound-toggle ${isSoundActive ? 'is-active' : 'is-muted'} ${className}`.trim()}
           onClick={handleClick}

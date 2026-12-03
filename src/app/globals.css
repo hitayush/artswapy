@@ -6376,6 +6376,52 @@ html[data-theme='dark'] .cs-deliverables-box {
   gap: 14px;
 }
 
+@media (max-width: 540px) {
+  .cs-st-case-flow .cs-topbar-inner,
+  .cs-softtouch-flow .cs-topbar-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .cs-st-case-flow .cs-back-link,
+  .cs-softtouch-flow .cs-back-link {
+    min-width: 36px;
+    min-height: 44px;
+    justify-content: center;
+    justify-self: start;
+  }
+  .cs-st-case-flow .cs-brand-mark,
+  .cs-softtouch-flow .cs-brand-mark {
+    justify-self: start;
+  }
+  .cs-st-case-flow .cs-topbar-action,
+  .cs-softtouch-flow .cs-topbar-action {
+    justify-self: end;
+    gap: 6px;
+  }
+  .cs-st-case-flow .cs-topbar-action .cta.sm,
+  .cs-softtouch-flow .cs-topbar-action .cta.sm {
+    min-height: 38px;
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .cs-st-case-flow .cs-topbar-action .cta.sm .arrow,
+  .cs-softtouch-flow .cs-topbar-action .cta.sm .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .cs-st-case-flow .cs-topbar-action .cta.sm,
+  .cs-softtouch-flow .cs-topbar-action .cta.sm {
+    display: none;
+  }
+}
+
 .cs-st-mark-stage {
   aspect-ratio: 16 / 9;
   max-height: 76svh;

@@ -18,6 +18,157 @@ export interface MoleculeImage {
   height: number;
 }
 
+export type CaseStudyImage = MoleculeImage;
+
+export interface MateroCaseStudyContent {
+  heroImage: CaseStudyImage;
+  specs: { label: string; value: string }[];
+  logoStory: {
+    paragraphs: string[];
+    images: CaseStudyImage[];
+  };
+  typePalette: {
+    heading: string;
+    body: string;
+    image: CaseStudyImage;
+    colors: {
+      name: string;
+      hex: string;
+      meta: string;
+      share: number;
+      label: string;
+      darkText?: boolean;
+    }[];
+  };
+  frontageImage: CaseStudyImage;
+  graphicElements: {
+    heading: string;
+    body: string;
+    images: CaseStudyImage[];
+  };
+  collateral: {
+    heading: string;
+    body: string;
+    primaryImage: CaseStudyImage;
+    stackedImages: CaseStudyImage[];
+    bottomImages: CaseStudyImage[];
+  };
+  challenge: { heading: string; body: string };
+  solution: {
+    heading: string;
+    body: string;
+    tapeImage: CaseStudyImage;
+    deliveryImages: CaseStudyImage[];
+  };
+  applications: {
+    heading: string;
+    body: string;
+    truckImage: CaseStudyImage;
+    fieldImages: CaseStudyImage[];
+  };
+  digital: {
+    heading: string;
+    body: string;
+    image: CaseStudyImage;
+  };
+  collaboration: { heading: string; body: string };
+}
+
+export interface BonsaiBloomsCaseStudyContent {
+  heroImage: CaseStudyImage;
+  specs: { label: string; value: string }[];
+  logoStory: {
+    paragraphs: string[];
+    images: CaseStudyImage[];
+  };
+  typePalette: {
+    heading: string;
+    body: string;
+    images: CaseStudyImage[];
+    colors: {
+      name: string;
+      hex: string;
+      meta: string;
+      share: number;
+      label: string;
+      darkText?: boolean;
+    }[];
+  };
+  receptionImage: CaseStudyImage;
+  graphicElements: {
+    heading: string;
+    body: string;
+    images: CaseStudyImage[];
+  };
+  collateral: {
+    heading: string;
+    body: string;
+    topImages: CaseStudyImage[];
+    bottomImages: CaseStudyImage[];
+  };
+  challenge: { heading: string; body: string };
+  solution: {
+    heading: string;
+    body: string;
+    uniformImage: CaseStudyImage;
+    bagImages: CaseStudyImage[];
+  };
+  applications: {
+    heading: string;
+    body: string;
+    classroomImage: CaseStudyImage;
+    campusImages: CaseStudyImage[];
+  };
+  everyday: {
+    heading: string;
+    body: string;
+    image: CaseStudyImage;
+  };
+  collaboration: { heading: string; body: string };
+}
+
+export interface AoneSalesCaseStudyContent {
+  heroImage: CaseStudyImage;
+  specs: { label: string; value: string }[];
+  idea: { heading: string; body: string };
+  logoAnatomy: {
+    image: CaseStudyImage;
+    parts: { number: string; tag: string; title: string; detail: string }[];
+    variants: CaseStudyImage[];
+  };
+  typePalette: {
+    heading: string;
+    body: string;
+    images: CaseStudyImage[];
+    colors: {
+      name: string;
+      hex: string;
+      meta: string;
+      share: number;
+      label: string;
+      darkText?: boolean;
+    }[];
+  };
+  flowGraphic: {
+    heading: string;
+    body: string;
+    image: CaseStudyImage;
+  };
+  touchpoints: {
+    heading: string;
+    stops: {
+      id: string;
+      time: string;
+      title: string;
+      body: string;
+      wideImage?: CaseStudyImage;
+      gridImages: CaseStudyImage[];
+    }[];
+  };
+  counts: { value: string; label: string }[];
+  collaboration: { heading: string; body: string };
+}
+
 export interface MoleculeCaseStudyContent {
   heroImage: MoleculeImage;
   specs: { label: string; value: string }[];

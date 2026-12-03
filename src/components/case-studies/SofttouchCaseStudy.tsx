@@ -576,6 +576,7 @@ export default function SofttouchCaseStudy({
         </div>
       </header>
 
+      <main id="main" tabIndex={-1}>
       {/* =========================================================================
           Hero: 4 paint buckets on vibrant orange ground (natural aspect ratio 1919×982)
           Asset: /images/projects/softtouch/softtouch case study-02.jpg
@@ -1207,6 +1208,7 @@ export default function SofttouchCaseStudy({
           </div>
         </div>
       </section>
+      </main>
 
       {/* ArtSwapy Studio Footer */}
       <FooterClose />

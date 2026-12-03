@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   Dialog,
   DialogContent,
@@ -17,7 +18,13 @@ import { mailto, sanitize } from '@/lib/mailto';
 import { getLenis } from '@/lib/motion/lenis';
 import styles from './StrategySessionModal.module.css';
 
-const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || '';
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() || '';
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() || '';
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() || '';
+const IS_EMAILJS_CONFIGURED = Boolean(
+  EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY
+);
+const REQUEST_TIMEOUT_MS = 12000;
 
 const COUNTRY_CODES = [
   { code: '+91', label: '+91 · IN' },
@@ -55,6 +62,7 @@ interface FormValues {
   service: string;
   timeline: string;
   details: string;
+  botcheck: string;
 }
 
 type FieldKey = 'name' | 'email' | 'phone' | 'service';
@@ -67,7 +75,8 @@ const INITIAL_VALUES: FormValues = {
   phone: '',
   service: '',
   timeline: '',
-  details: ''
+  details: '',
+  botcheck: ''
 };
 
 function validateForm(values: FormValues): FormErrors {
@@ -241,6 +250,8 @@ export default function StrategySessionModal() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'submitting') return;
+
     setSubmitAttempted(true);
     setErrorMessage('');
 
@@ -252,43 +263,69 @@ export default function StrategySessionModal() {
 
     setStatus('submitting');
 
-    // Honest handling: never fake a backend submission when no endpoint is configured
-    if (!CONTACT_ENDPOINT) {
+    // Silently ignore automated bot submissions that populate the hidden honeypot field
+    if (values.botcheck.trim()) {
+      await new Promise((r) => setTimeout(r, 180));
+      setStatus('success');
+      return;
+    }
+
+    // Honest handling: never fake a submission when EmailJS configuration is missing
+    if (!IS_EMAILJS_CONFIGURED) {
       await new Promise((r) => setTimeout(r, 180));
       setStatus('unconfigured');
       return;
     }
 
+    const cleanName = sanitize(values.name);
+    const cleanEmail = sanitize(values.email);
+    const cleanDetails = sanitize(values.details);
+
+    const templateParams = {
+      name: cleanName,
+      from_name: cleanName,
+      email: cleanEmail,
+      from_email: cleanEmail,
+      reply_to: cleanEmail,
+      phone: formattedPhone,
+      country_code: values.countryCode,
+      service: selectedServiceLabel,
+      service_id: values.service,
+      timeline: selectedTimelineLabel,
+      details: cleanDetails || 'No additional details provided.',
+      message: cleanDetails || 'No additional details provided.',
+      source: typeof window !== 'undefined' ? window.location.pathname : '/'
+    };
+
+    let timeoutId: number | undefined;
     try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: sanitize(values.name),
-          email: sanitize(values.email),
-          countryCode: values.countryCode,
-          phone: formattedPhone,
-          service: values.service,
-          serviceLabel: selectedServiceLabel,
-          timeline: selectedTimelineLabel,
-          details: sanitize(values.details),
-          source: typeof window !== 'undefined' ? window.location.pathname : '/'
-        })
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = window.setTimeout(() => {
+          reject(new Error('Request timed out'));
+        }, REQUEST_TIMEOUT_MS);
       });
 
-      if (!response.ok) {
-        throw new Error(`Submission returned HTTP ${response.status}`);
+      const response = await Promise.race([
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, {
+          publicKey: EMAILJS_PUBLIC_KEY
+        }),
+        timeoutPromise
+      ]);
+
+      if (response.status !== 200) {
+        throw new Error(`EmailJS returned status ${response.status}`);
       }
 
       setStatus('success');
     } catch {
       setStatus('error');
       setErrorMessage(
-        'Could not reach the submission server right now. Your details are still saved below — please retry or use direct email / WhatsApp.'
+        'Could not send your enquiry right now. Your details are still saved below — please retry or use direct email / WhatsApp.'
       );
+    } finally {
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
     }
   };
 
@@ -527,12 +564,26 @@ export default function StrategySessionModal() {
               />
             </div>
 
+            {/* Honeypot field hidden from human users and screen readers */}
+            <div style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }} aria-hidden="true">
+              <label htmlFor={`${uid}-website`}>Company website</label>
+              <input
+                id={`${uid}-website`}
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.botcheck}
+                onChange={(e) => setValues((v) => ({ ...v, botcheck: e.target.value }))}
+              />
+            </div>
+
             {/* Honest unconfigured endpoint / network error state */}
             {status === 'unconfigured' && (
               <div className={styles.banner} role="alert">
-                <p className={styles.bannerTitle}>Direct form endpoint not configured yet</p>
+                <p className={styles.bannerTitle}>Email service not configured yet</p>
                 <p className={styles.bannerBody}>
-                  Your brief passed validation, but no automated submission endpoint (<code>NEXT_PUBLIC_CONTACT_ENDPOINT</code>) is configured on this static build yet — nothing was sent automatically. Choose how to send your pre-filled brief right now:
+                  Your brief passed validation, but the EmailJS environment variables (<code>NEXT_PUBLIC_EMAILJS_SERVICE_ID</code>, <code>NEXT_PUBLIC_EMAILJS_TEMPLATE_ID</code>, <code>NEXT_PUBLIC_EMAILJS_PUBLIC_KEY</code>) are not configured on this build — nothing was sent automatically. Choose how to send your pre-filled brief right now:
                 </p>
                 <div className={styles.handoffActions}>
                   <a href={fallbackMailtoHref} className={styles.secondaryBtn}>

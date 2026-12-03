@@ -268,7 +268,7 @@ export default function Showreel() {
           <div className="showreel-meta">
             <span className="showreel-tag">{showreel.tag}</span>
           </div>
-          <span className="showreel-cue showreel-sound-cue">Sound off by default Â· Click to unmute</span>
+          <span className="showreel-cue showreel-sound-cue">Sound off by default · Click to unmute</span>
         </div>
 
         {/* Content stage: floated video slot (left) + text column (right: label above heading) */}

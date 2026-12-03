@@ -1,0 +1,188 @@
+/* Scoped structural helpers for Bonsai Blooms sections inside Softtouch's shared ArtSwapy design system.
+   Preserves ArtSwapy's signature orange (#ff551f) UI accent and theme tokens while keeping
+   Bonsai Blooms' supplied artwork and brand colour proportions intact. */
+
+.bonsaiFlow {
+  --project-accent: #ff551f;
+  --accent: #ff551f;
+  --thread: #ff551f;
+}
+
+.heroSection {
+  background: var(--surface) !important;
+}
+
+.heroFullscreen {
+  width: 100%;
+  height: min(calc(100svh - var(--header-h)), 62.5vw);
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.neutralPanel {
+  background: var(--surface);
+}
+
+.gridTopGap {
+  margin-top: clamp(12px, 1.5vw, 20px);
+}
+
+/* Brand palette proportion specimen + swatch metadata */
+.paletteSpecimenWrap {
+  margin-top: clamp(12px, 1.6vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw, 14px);
+}
+
+.paletteBar {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.paletteSegment {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  color: #ffffff;
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.paletteSegmentDark {
+  color: #161614;
+}
+
+.swatchMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.swatchMetaCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.swatchChip {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--hairline-bold);
+}
+
+.swatchInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.swatchName {
+  font: 600 13px/1.25 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.swatchCode {
+  font: 500 10px/1.35 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Uniform rhythm: collapse double spacing when a story card follows a guttered media block */
+.bonsaiFlow :global(.cs-st-guttered) + :global(.cs-st-process-note),
+.bonsaiFlow :global(.cs-st-guttered) + :global(.cs-st-second-title),
+.bonsaiFlow :global(.cs-st-guttered) + :global(.cs-st-story) {
+  padding-top: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .heroFullscreen {
+    height: auto;
+    max-height: 75svh;
+  }
+
+  .swatchMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .heroFullscreen {
+    height: auto;
+    max-height: 72svh;
+  }
+
+  .paletteBar {
+    flex-direction: column;
+  }
+
+  .paletteSegment {
+    min-height: 36px;
+  }
+
+  .swatchMetaGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .bonsaiFlow :global(.cs-topbar-inner) {
+    width: calc(100% - 2 * var(--margin));
+    padding-inline: 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .bonsaiFlow :global(.cs-back-link) {
+    position: static;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    justify-self: start;
+  }
+  .bonsaiFlow :global(.cs-back-link span:last-child) {
+    display: none;
+  }
+  .bonsaiFlow :global(.cs-brand-mark) {
+    position: static;
+    justify-self: start;
+    transform: none;
+  }
+  .bonsaiFlow :global(.cs-topbar-action) {
+    position: static;
+    justify-self: end;
+    gap: 6px;
+  }
+  .bonsaiFlow :global(.cs-topbar-action .cta.sm) {
+    min-height: 40px;
+    gap: 4px;
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .bonsaiFlow :global(.cs-topbar-action .cta.sm .arrow) {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .bonsaiFlow :global(.cs-topbar-action .cta.sm) {
+    display: none;
+  }
+}

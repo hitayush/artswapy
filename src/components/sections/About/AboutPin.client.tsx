@@ -61,6 +61,7 @@ export default function AboutPin({
   const colLeftRef = useRef<HTMLDivElement>(null);
   const colRightRef = useRef<HTMLDivElement>(null);
   const hasCountedRef = useRef(false);
+  const counterRafRef = useRef<number | null>(null);
 
   const animateCounters = () => {
     if (hasCountedRef.current) return;
@@ -99,8 +100,9 @@ export default function AboutPin({
       });
 
       if (progress < 1) {
-        requestAnimationFrame(tick);
+        counterRafRef.current = requestAnimationFrame(tick);
       } else {
+        counterRafRef.current = null;
         statsData.forEach((item) => {
           item.el.textContent = item.targetStr;
         });
@@ -108,7 +110,7 @@ export default function AboutPin({
       }
     };
 
-    requestAnimationFrame(tick);
+    counterRafRef.current = requestAnimationFrame(tick);
   };
 
   useGSAP(
@@ -352,7 +354,13 @@ export default function AboutPin({
     );
 
     observer.observe(section);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (counterRafRef.current !== null) {
+        cancelAnimationFrame(counterRafRef.current);
+        counterRafRef.current = null;
+      }
+    };
   }, []);
 
   // Multiplane Depth & Interactive Portrait Orange Aura Follower
@@ -584,7 +592,6 @@ export default function AboutPin({
                   <li
                     key={r}
                     className="about-role-item"
-                    tabIndex={0}
                     onPointerEnter={() => playSfx('hover')}
                   >
                     <span className="about-role-num mono">0{i + 1}</span>
@@ -664,7 +671,6 @@ export default function AboutPin({
                 <div
                   key={stat.label}
                   className="about-stat-card"
-                  tabIndex={0}
                   onPointerEnter={() => playSfx('hover')}
                 >
                   <div className="about-stat-head">
@@ -691,7 +697,6 @@ export default function AboutPin({
                 <div
                   key={stat.label}
                   className="about-stat-card"
-                  tabIndex={0}
                   onPointerEnter={() => playSfx('hover')}
                 >
                   <div className="about-stat-head">

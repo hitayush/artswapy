@@ -177,7 +177,7 @@ export default function MoleculeCaseStudy({
             scrollTrigger: {
               trigger: card,
               start: 'top 88%',
-              once: true
+              toggleActions: 'play none none none'
             }
           });
 
@@ -213,7 +213,7 @@ export default function MoleculeCaseStudy({
                 scrollTrigger: {
                   trigger: stage,
                   start: 'top 88%',
-                  once: true
+                  toggleActions: 'play none none none'
                 }
               }
             );
@@ -234,7 +234,7 @@ export default function MoleculeCaseStudy({
                 scrollTrigger: {
                   trigger: stage,
                   start: 'top 88%',
-                  once: true
+                  toggleActions: 'play none none none'
                 }
               }
             );

@@ -1,0 +1,280 @@
+/* Scoped structural helpers for Aone Sales sections inside Softtouch's shared ArtSwapy design system.
+   Preserves ArtSwapy's signature orange (#ff551f) UI accent and theme tokens while keeping
+   Aone Sales' supplied brand artwork and Deep Navy / Aone Orange identity intact. */
+
+.aoneFlow {
+  --project-accent: #ff551f;
+  --accent: #ff551f;
+  --thread: #ff551f;
+}
+
+.heroSection {
+  background: var(--surface) !important;
+}
+
+.heroFullscreen {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.neutralPanel {
+  background: var(--surface);
+}
+
+.gridTopGap {
+  margin-top: clamp(12px, 1.5vw, 20px);
+}
+
+/* Mark anatomy card: centered full-colour logo + 3 breakdown cards */
+.stackedCard {
+  display: flex !important;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+.anatomyLogoStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px);
+  background: #f1f2f2;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.anatomyLogoImg {
+  width: min(100%, 560px);
+  height: auto;
+  display: block;
+}
+
+.anatomyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.anatomyTile {
+  padding: clamp(18px, 2vw, 24px);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.anatomyNum {
+  display: inline-block;
+  font: 600 10.5px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.anatomyTitle {
+  margin-top: 12px;
+  font: 700 20px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.anatomyDetail {
+  margin-top: 8px;
+  color: var(--muted);
+  font: 400 14.5px/1.55 var(--font-body);
+}
+
+/* Brand palette proportion specimen + swatch metadata */
+.paletteSpecimenWrap {
+  margin-top: clamp(12px, 1.6vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw, 14px);
+}
+
+.paletteBar {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.paletteSegment {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  color: #ffffff;
+  font: 600 10px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.paletteSegmentDark {
+  color: #161614;
+}
+
+.swatchMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.swatchMetaCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.swatchChip {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--hairline-bold);
+}
+
+.swatchInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.swatchName {
+  font: 600 13px/1.25 var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.swatchCode {
+  font: 500 10px/1.35 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Day at Aone Sales timeline headers */
+.stopTime {
+  display: block;
+  font: 700 clamp(32px, 4vw, 48px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* System in numbers strip */
+.countsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+.countBox {
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.countValue {
+  display: block;
+  font: 700 clamp(36px, 4.5vw, 56px) / 0.95 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.countLabel {
+  display: block;
+  margin-top: 8px;
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Uniform rhythm: collapse double spacing when a story card follows a guttered media block */
+.aoneFlow :global(.cs-st-guttered) + :global(.cs-st-process-note),
+.aoneFlow :global(.cs-st-guttered) + :global(.cs-st-second-title),
+.aoneFlow :global(.cs-st-guttered) + :global(.cs-st-story) {
+  padding-top: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .anatomyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .swatchMetaGrid,
+  .countsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .paletteBar {
+    flex-direction: column;
+  }
+
+  .paletteSegment {
+    min-height: 36px;
+  }
+
+  .swatchMetaGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .aoneFlow :global(.cs-topbar-inner) {
+    width: calc(100% - 2 * var(--margin));
+    padding-inline: 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .aoneFlow :global(.cs-back-link) {
+    position: static;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    justify-self: start;
+  }
+  .aoneFlow :global(.cs-back-link span:last-child) {
+    display: none;
+  }
+  .aoneFlow :global(.cs-brand-mark) {
+    position: static;
+    justify-self: start;
+    transform: none;
+  }
+  .aoneFlow :global(.cs-topbar-action) {
+    position: static;
+    justify-self: end;
+    gap: 6px;
+  }
+  .aoneFlow :global(.cs-topbar-action .cta.sm) {
+    min-height: 40px;
+    gap: 4px;
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .aoneFlow :global(.cs-topbar-action .cta.sm .arrow) {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .aoneFlow :global(.cs-topbar-action .cta.sm) {
+    display: none;
+  }
+}

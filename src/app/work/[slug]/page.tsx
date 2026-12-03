@@ -11,6 +11,9 @@ import RevealRoot from '@/components/primitives/RevealRoot';
 import ThemeToggle from '@/components/primitives/ThemeToggle.client';
 import SofttouchCaseStudy from '@/components/case-studies/SofttouchCaseStudy';
 import MoleculeCaseStudy from '@/components/case-studies/MoleculeCaseStudy';
+import MateroCaseStudy from '@/components/case-studies/MateroCaseStudy';
+import BonsaiBloomsCaseStudy from '@/components/case-studies/BonsaiBloomsCaseStudy';
+import AoneSalesCaseStudy from '@/components/case-studies/AoneSalesCaseStudy';
 import FooterClose from '@/components/sections/FooterClose/FooterClose';
 
 interface PageProps {
@@ -36,7 +39,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogImage =
     project.id === 'molecule'
       ? '/images/projects/molecule/molecule-og-1200x630.jpg'
-      : (project.image ?? '/opengraph-image');
+      : project.id === 'matero'
+        ? '/images/projects/Matero/matero-og-1200x630.jpg'
+        : project.id === 'bonsai-blooms'
+          ? '/images/projects/BonsaiBlooms/bonsai-og-1200x630.jpg'
+          : project.id === 'aone-sales'
+            ? '/images/projects/aone/aone-og-1200x630.jpg'
+            : (project.image ?? '/opengraph-image');
 
   const metadata = buildPageMetadata({
     path: `/work/${project.id}/`,
@@ -119,6 +128,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
           fetchPriority="high"
         />
       )}
+      {project.id === 'matero' && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/projects/Matero/matero-01-hero-truck.jpg"
+          fetchPriority="high"
+        />
+      )}
+      {project.id === 'bonsai-blooms' && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/projects/BonsaiBlooms/bonsai-01-hero-gate.jpg"
+          fetchPriority="high"
+        />
+      )}
+      {project.id === 'aone-sales' && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/projects/aone/aone-01-hero-storefront.jpg"
+          fetchPriority="high"
+        />
+      )}
       {project.id === 'softtouch' ? (
         <SofttouchCaseStudy
           project={project}
@@ -128,6 +161,27 @@ export default async function CaseStudyPage({ params }: PageProps) {
         />
       ) : project.id === 'molecule' ? (
         <MoleculeCaseStudy
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+          enquiryHref={enquiryHref}
+        />
+      ) : project.id === 'matero' ? (
+        <MateroCaseStudy
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+          enquiryHref={enquiryHref}
+        />
+      ) : project.id === 'bonsai-blooms' ? (
+        <BonsaiBloomsCaseStudy
+          project={project}
+          prevProject={prevProject}
+          nextProject={nextProject}
+          enquiryHref={enquiryHref}
+        />
+      ) : project.id === 'aone-sales' ? (
+        <AoneSalesCaseStudy
           project={project}
           prevProject={prevProject}
           nextProject={nextProject}

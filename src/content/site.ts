@@ -5,6 +5,8 @@
    ========================================================================== */
 import type {
   AboutStat,
+  AoneSalesCaseStudyContent,
+  BonsaiBloomsCaseStudyContent,
   ClosingCTA,
   ContactRoute,
   MailtoTemplate,
@@ -12,6 +14,7 @@ import type {
   PhoneContact,
   SocialLink,
   IntroContent,
+  MateroCaseStudyContent,
   MoleculeCaseStudyContent,
   PreloaderConfig,
   ProcessStage,
@@ -341,6 +344,533 @@ export const moleculeCaseStudy: MoleculeCaseStudyContent = {
   }
 };
 
+const materoImage = (file: string, alt: string, width = 1600, height = 1000) => ({
+  src: `/images/projects/Matero/${file}`,
+  alt,
+  width,
+  height
+});
+
+export const materoCaseStudy: MateroCaseStudyContent = {
+  heroImage: materoImage(
+    'matero-01-hero-truck.jpg',
+    'Matero rust pickup truck loaded with cement bags and steel rods at golden hour'
+  ),
+  specs: [
+    { label: 'Work', value: 'Logo, Packaging & Fleet' },
+    { label: 'Category', value: 'Delivery & Logistics' },
+    { label: 'Location', value: 'Nagpur, India' },
+    { label: 'Year', value: '2026' }
+  ],
+  logoStory: {
+    paragraphs: [
+      'The wordmark is built around a custom m. Its left arm reaches out like a steel beam and its strokes lean forward, so the name carries weight and motion in one shape. The rest of the letters are round and friendly, which keeps a heavy industry approachable.',
+      'Cream on rust is the hero version, rust on cream and white covers paper and packaging. The m on its own becomes the icon for the app, the favicon, the Instagram profile and the corner of every document.'
+    ],
+    images: [
+      materoImage(
+        'matero-02-logo-cream-on-rust.jpg',
+        'Matero cream wordmark on Matero Rust background with the oversized custom m'
+      ),
+      materoImage(
+        'matero-03-logo-rust-on-cream.jpg',
+        'Matero Rust wordmark reversed onto warm cream ground'
+      )
+    ]
+  },
+  typePalette: {
+    heading: 'One typeface. Two colours.',
+    body: 'Geom, a round geometric sans, carries every headline, label and line of body copy, so the type sits naturally next to the wordmark. Matero Rust is warm like brick and loud enough to spot across a site; cream keeps it calm. Ink is kept for small text.',
+    image: materoImage(
+      'matero-04-brand-system.jpg',
+      'Matero typography and colour system showing the cream m icon, Geom Aa specimen, Matero Rust, Cream, and Ink swatches, and the full wordmark with brand rule'
+    ),
+    colors: [
+      {
+        name: 'Matero Rust',
+        hex: '#C25329',
+        meta: 'RGB 194 83 41 · C0 M65 Y85 K20',
+        share: 55,
+        label: 'MATERO RUST #C25329 · 55%'
+      },
+      {
+        name: 'Cream',
+        hex: '#F1E8DF',
+        meta: 'RGB 241 232 223 · C0 M4 Y7 K5',
+        share: 30,
+        label: 'CREAM #F1E8DF · 30%',
+        darkText: true
+      },
+      {
+        name: 'White',
+        hex: '#FFFFFF',
+        meta: 'RGB 255 255 255',
+        share: 10,
+        label: 'WHITE',
+        darkText: true
+      },
+      {
+        name: 'Ink',
+        hex: '#1E1B19',
+        meta: 'RGB 30 27 25',
+        share: 5,
+        label: ''
+      }
+    ]
+  },
+  frontageImage: materoImage(
+    'matero-05-office-front.jpg',
+    'Matero office and warehouse frontage with a wide rust fascia sign and cream wordmark'
+  ),
+  graphicElements: {
+    heading: 'An icon, a rule and a pattern.',
+    body: 'The m icon works alone on tiles from app icon to favicon. A heavy brand rule runs from the logo to the edge of the page like a road, and the repeating wordmark from the packing tape becomes a pattern for wraps, banners and uniforms.',
+    images: [
+      materoImage(
+        'matero-06-icon-family.jpg',
+        'Matero m icon family presented on rust, white, and ink rounded tiles'
+      ),
+      materoImage(
+        'matero-19-wordmark-pattern.jpg',
+        'Repeating Matero wordmark pattern printed in cream across a Matero Rust field'
+      )
+    ]
+  },
+  collateral: {
+    heading: 'The identity, beyond the truck.',
+    body: 'Visiting cards and staff IDs for the team, an invoice and a bill book for site orders, notebooks for the office, and tees and safety helmets for the crew on site.',
+    primaryImage: materoImage(
+      'matero-07-stationery.jpg',
+      'Matero stationery system including invoice, bill book, staff ID card and visiting card'
+    ),
+    stackedImages: [
+      materoImage(
+        'matero-11-tshirt.jpg',
+        'Matero crew member wearing a rust branded t-shirt holding a hammer and yellow hard hat'
+      ),
+      materoImage(
+        'matero-12-safety-helmet.jpg',
+        'Matero Rust orange safety helmet featuring the cream Matero wordmark'
+      )
+    ],
+    bottomImages: [
+      materoImage(
+        'matero-08-visiting-cards.jpg',
+        'Matero visiting cards showing the Matero Rust front and cream reverse'
+      ),
+      materoImage(
+        'matero-20-notebook.jpg',
+        'Matero office notebooks in cream and rust featuring the oversized m mark'
+      )
+    ]
+  },
+  challenge: {
+    heading: 'Heavy industry, light experience.',
+    body: 'Building-material suppliers mostly look the same: plain signboards, no packaging, no presence on a phone. Matero wanted builders and homeowners to trust it like a big name and order from it as easily as food. The brand had to feel solid on a site and simple in an app.'
+  },
+  solution: {
+    heading: 'Every delivery carries the name.',
+    body: 'Instead of printing costly boxes, the brand lives on a rust packing tape with a repeating wordmark. Plain kraft boxes do the work, the tape does the branding, and every side of every box shows the name however it lands on the doorstep.',
+    tapeImage: materoImage(
+      'matero-09-packing-tape.jpg',
+      'Kraft delivery box sealed with rust Matero packing tape beside a roll of branded tape'
+    ),
+    deliveryImages: [
+      materoImage(
+        'matero-10-boxes.jpg',
+        'Stack of kraft boxes sealed with rust Matero packing tape inside a bright warehouse'
+      ),
+      materoImage(
+        'matero-16-doorstep-delivery.jpg',
+        'Matero delivery partner handing over a taped kraft box at a customer doorstep'
+      )
+    ]
+  },
+  applications: {
+    heading: 'Fleet & Livery',
+    body: 'A full rust body with the cream wordmark on the door. The same layout runs across pickups, tempos and scooters, so the fleet reads as one brand on the road.',
+    truckImage: materoImage(
+      'matero-13-truck-side.jpg',
+      'Side profile of the Matero rust pickup truck with cream wordmark across the door'
+    ),
+    fieldImages: [
+      materoImage(
+        'matero-14-rider.jpg',
+        'Matero delivery rider on a scooter carrying a branded rust delivery box'
+      ),
+      materoImage(
+        'matero-15-supervisor.jpg',
+        'Matero site supervisor wearing branded safety gear on a construction site'
+      )
+    ]
+  },
+  digital: {
+    heading: 'One tap to order',
+    body: 'The rust app tile with the cream m holds its own next to the biggest apps on a home screen. The same tile becomes the favicon and the Instagram profile picture.',
+    image: materoImage(
+      'matero-18-app-icon.jpg',
+      'Smartphone home screen displaying the rust Matero delivery app icon with the cream m'
+    )
+  },
+  collaboration: {
+    heading: 'Ready for a brand people spot from the road?',
+    body: 'Founder-to-founder work, from the first idea through packaging, fleet and every touchpoint your customers see.'
+  }
+};
+
+const bonsaiImage = (file: string, alt: string, width = 1600, height = 1000) => ({
+  src: `/images/projects/BonsaiBlooms/${file}`,
+  alt,
+  width,
+  height
+});
+
+export const bonsaiBloomsCaseStudy: BonsaiBloomsCaseStudyContent = {
+  heroImage: bonsaiImage(
+    'bonsai-01-hero-gate.jpg',
+    'Bonsai Blooms school gate with a colourful logo arch, rainbows and flowers'
+  ),
+  specs: [
+    { label: 'Work', value: 'Logo, Uniform & Campus' },
+    { label: 'Category', value: 'Preschool & Education' },
+    { label: 'Location', value: 'Nagpur, India' },
+    { label: 'Year', value: '2026' }
+  ],
+  logoStory: {
+    paragraphs: [
+      'The wordmark is hand-built from chunky, playful letters. Each one leans its own way and takes its own colour, orange, blue or yellow, so no two neighbours match. It reads like toy blocks stacked by small hands, and says that every child grows in their own way.',
+      'Full colour on white or cream is the hero version. On orange, blue and photos it switches to white. The orange B on its own becomes the icon for profile pictures, stickers, badges and the favicon.'
+    ],
+    images: [
+      bonsaiImage(
+        'bonsai-02-logo-colour-on-cream.jpg',
+        'Bonsai Blooms full-colour logo on cream'
+      ),
+      bonsaiImage(
+        'bonsai-03-logo-white-on-orange.jpg',
+        'Bonsai Blooms white logo on orange with coloured building blocks'
+      )
+    ]
+  },
+  typePalette: {
+    heading: 'Two typefaces. Three bright colours.',
+    body: 'Brady Bunch Remastered is the playful voice for headlines, names and big numbers. Montserrat is the clear voice for notices, forms and anything parents need to read properly. Bloom Orange leads, Sky Blue brings calm, Sunny Yellow brings joy, and Chalk White keeps it all easy on little eyes.',
+    images: [
+      bonsaiImage(
+        'bonsai-04-fonts.jpg',
+        'Bonsai Blooms typography specimen pairing Brady Bunch Remastered display lettering with Montserrat weights'
+      ),
+      bonsaiImage(
+        'bonsai-05-colours.jpg',
+        'Bonsai Blooms colour ratio system showing Bloom Orange, Sky Blue, Sunny Yellow, and Chalk White proportions'
+      )
+    ],
+    colors: [
+      {
+        name: 'Chalk White',
+        hex: '#F9F9F4',
+        meta: 'RGB 249 249 244 · C2 M1 Y3 K0',
+        share: 40,
+        label: 'CHALK #F9F9F4 · 40%',
+        darkText: true
+      },
+      {
+        name: 'Bloom Orange',
+        hex: '#DF5631',
+        meta: 'RGB 223 86 49 · C8 M81 Y91 K1',
+        share: 30,
+        label: 'ORANGE #DF5631 · 30%',
+        darkText: true
+      },
+      {
+        name: 'Sky Blue',
+        hex: '#6A9DC2',
+        meta: 'RGB 106 157 194 · C60 M28 Y12 K0',
+        share: 15,
+        label: 'BLUE · 15%',
+        darkText: true
+      },
+      {
+        name: 'Sunny Yellow',
+        hex: '#EBA920',
+        meta: 'RGB 235 169 32 · C7 M36 Y100 K0',
+        share: 15,
+        label: 'YELLOW · 15%',
+        darkText: true
+      }
+    ]
+  },
+  receptionImage: bonsaiImage(
+    'bonsai-07-reception.jpg',
+    'Bonsai Blooms reception with the logo in 3D letters above a wooden desk'
+  ),
+  graphicElements: {
+    heading: 'One letter and a box of blocks.',
+    body: 'The B icon stands in for the full name on tiles, badges and the favicon. Small squares in the three colours step in from a corner like toy blocks, on stationery, bottles, diaries and slides, and never cover the logo.',
+    images: [
+      bonsaiImage(
+        'bonsai-09-icon-family.jpg',
+        'Bonsai Blooms B icon on orange, white and blue tiles'
+      ),
+      bonsaiImage(
+        'bonsai-18-building-blocks.jpg',
+        'Building-block pattern of orange, blue and yellow squares around the B icon'
+      )
+    ]
+  },
+  collateral: {
+    heading: 'From the front desk to the school bag.',
+    body: 'Visiting cards and envelopes with the logo in a soft peach circle and bright geometric corners, illustrated book covers, and subject notebooks in one solid colour each.',
+    topImages: [
+      bonsaiImage(
+        'bonsai-10-visiting-cards.jpg',
+        'Bonsai Blooms visiting cards, logo front and contact back'
+      ),
+      bonsaiImage(
+        'bonsai-11-envelope.jpg',
+        'Bonsai Blooms envelope front and back'
+      )
+    ],
+    bottomImages: [
+      bonsaiImage(
+        'bonsai-12-book-cover.jpg',
+        'Illustrated Bonsai Blooms book cover with a girl reading'
+      ),
+      bonsaiImage(
+        'bonsai-13-notebooks.jpg',
+        'Orange, blue and yellow Bonsai Blooms notebooks with crayons and pencils'
+      ),
+      bonsaiImage(
+        'bonsai-17-id-card.jpg',
+        'Teacher holding a Bonsai Blooms ID card on an orange lanyard'
+      )
+    ]
+  },
+  challenge: {
+    heading: 'Fun for kids, trusted by parents.',
+    body: 'A preschool brand talks to two audiences at once. Children need it to feel like play. Parents need it to feel safe, caring and serious about early learning. Most preschools pick one and lose the other: either a cartoon free-for-all or a cold, corporate school crest.'
+  },
+  solution: {
+    heading: 'Play in the letters, calm in the layout.',
+    body: 'All the fun lives inside the wordmark and the three colours. Everything around it stays clean: white panels, lots of space and clear Montserrat type. The uniform follows the same rule, a Bloom Orange polo with a navy collar, so a Bonsai Blooms child is easy to spot and every outfit looks neat.',
+    uniformImage: bonsaiImage(
+      'bonsai-06-uniform.jpg',
+      'Two smiling children in orange Bonsai Blooms polo uniforms'
+    ),
+    bagImages: [
+      bonsaiImage(
+        'bonsai-14-backpack.jpg',
+        'Boy in uniform walking to school with an orange Bonsai Blooms backpack'
+      ),
+      bonsaiImage(
+        'bonsai-19-school-bags.jpg',
+        'Orange Bonsai Blooms school bag with colour options'
+      )
+    ]
+  },
+  applications: {
+    heading: 'Campus & Classrooms',
+    body: 'On the gate, the classroom walls and the school bus, the full-colour logo sits on a clean white or cream panel so it reads from across the road. The walls stay light and the toys, books and children bring the colour.',
+    classroomImage: bonsaiImage(
+      'bonsai-08-classroom.jpg',
+      'Bonsai Blooms classroom with the logo painted on the wall above small tables and chairs'
+    ),
+    campusImages: [
+      bonsaiImage(
+        'bonsai-15-school-bus.jpg',
+        'Yellow and white Bonsai Blooms school bus'
+      ),
+      bonsaiImage(
+        'bonsai-16-bottle-lunchbox.jpg',
+        'Blue Bonsai Blooms water bottle and orange lunch box'
+      )
+    ]
+  },
+  everyday: {
+    heading: 'Stamped with care',
+    body: 'The office stamp uses the single-colour logo in Sky Blue, so report cards, certificates and notes home carry the name in one clean impression.',
+    image: bonsaiImage(
+      'bonsai-20-stamp.jpg',
+      'Bonsai Blooms rubber stamp, ink pad and blue impression'
+    )
+  },
+  collaboration: {
+    heading: 'Ready for a brand parents trust and kids love?',
+    body: 'Founder-to-founder work, from the first idea through uniforms, signage and every touchpoint your families see.'
+  }
+};
+
+const aoneImage = (file: string, alt: string, width = 1600, height = 1000) => ({
+  src: `/images/projects/aone/${file}`,
+  alt,
+  width,
+  height
+});
+
+export const aoneSalesCaseStudy: AoneSalesCaseStudyContent = {
+  heroImage: aoneImage(
+    'aone-01-hero-storefront.jpg',
+    'Aone Sales shopfront with a navy and orange sign board above a glass front full of fans and lights'
+  ),
+  specs: [
+    { label: 'Client', value: 'Aone Sales' },
+    { label: 'Category', value: 'Electrical retail' },
+    { label: 'Location', value: 'Nagpur, India' },
+    { label: 'Scope', value: 'Identity & rollout' },
+    { label: 'Year', value: '2026' }
+  ],
+  idea: {
+    heading: 'One line. No breaks.',
+    body: 'The A is drawn as a single flowing form, like current running through a cable. It is the whole brand in one shape: always moving, always connected.'
+  },
+  logoAnatomy: {
+    image: aoneImage('aone-logo-colour.png', 'Aone Sales full-colour logo', 1720, 619),
+    parts: [
+      {
+        number: '01',
+        tag: '01 · Mark',
+        title: 'The flowing A',
+        detail: 'One unbroken orange line. Energy, movement and a business that keeps moving forward.'
+      },
+      {
+        number: '02',
+        tag: '02 · Name',
+        title: 'A heavy ONE',
+        detail: 'Bold navy letters that hold the A in place. One shop, one counter for every electrical need.'
+      },
+      {
+        number: '03',
+        tag: '03 · Descriptor',
+        title: 'Wide SALES',
+        detail: 'Spaced out so it reads cleanly from across the road, on a board or on a bill.'
+      }
+    ],
+    variants: [
+      aoneImage('aone-02-logo-colour-on-grey.jpg', 'Full-colour logo on light grey'),
+      aoneImage('aone-03-logo-white-on-navy.jpg', 'Logo with white wordmark on navy'),
+      aoneImage('aone-06-a-mark-family.jpg', 'A mark on orange, grey and navy tiles')
+    ]
+  },
+  typePalette: {
+    heading: 'One typeface. Two strong colours.',
+    body: 'Montserrat does all the work, from the shop board to the bill. Navy carries most of every layout, orange makes the moment that matters.',
+    images: [
+      aoneImage(
+        'aone-04-fonts.jpg',
+        'Aone Sales typography specimen showcasing Montserrat across ExtraBold, Bold, SemiBold, Regular, and Light weights'
+      ),
+      aoneImage(
+        'aone-05-colours.jpg',
+        'Aone Sales colour system showing Deep Navy, Aone Orange, White, and Light Grey proportions'
+      )
+    ],
+    colors: [
+      {
+        name: 'Deep Navy',
+        hex: '#0F263A',
+        meta: 'RGB 15 38 58 · C94 M77 Y50 K56',
+        share: 40,
+        label: 'DEEP NAVY #0F263A · 40%'
+      },
+      {
+        name: 'White',
+        hex: '#FFFFFF',
+        meta: 'RGB 255 255 255',
+        share: 25,
+        label: 'WHITE #FFFFFF · 25%',
+        darkText: true
+      },
+      {
+        name: 'Aone Orange',
+        hex: '#F16622',
+        meta: 'RGB 241 102 34 · C1 M74 Y99 K0',
+        share: 20,
+        label: 'AONE ORANGE · 20%',
+        darkText: true
+      },
+      {
+        name: 'Light Grey',
+        hex: '#F1F2F2',
+        meta: 'RGB 241 242 242',
+        share: 15,
+        label: 'GREY · 15%',
+        darkText: true
+      }
+    ]
+  },
+  flowGraphic: {
+    heading: 'Blow it up. Let it run.',
+    body: 'Cropped and oversized, the A becomes the flow graphic. It runs off the edge of cards, boards, vans and boxes, so the brand is recognisable even when the name is out of view.',
+    image: aoneImage(
+      'aone-18-flow-graphic.jpg',
+      'Oversized orange A flow graphic cropped on a navy field'
+    )
+  },
+  touchpoints: {
+    heading: 'A day at Aone Sales.',
+    stops: [
+      {
+        id: '0900',
+        time: '09:00',
+        title: 'Shutter up',
+        body: 'The board reads from across the road: navy field, the full logo, one orange curve and just four products. No clutter of supplier logos.',
+        wideImage: aoneImage('aone-07-signage.jpg', 'Aone Sales billboard with logo and product line'),
+        gridImages: []
+      },
+      {
+        id: '1030',
+        time: '10:30',
+        title: 'On the floor',
+        body: 'Inside, a navy wall and an orange counter carry the brand. The team wears it too: navy polos with orange tips and the flow graphic on the front.',
+        wideImage: aoneImage(
+          'aone-08-showroom.jpg',
+          'Aone Sales showroom with a backlit logo on a navy wall above an orange counter'
+        ),
+        gridImages: [
+          aoneImage('aone-09-polo-tshirt.jpg', 'Aone Sales navy polo, front and back'),
+          aoneImage('aone-19-team-in-store.jpg', 'Two Aone Sales staff in navy polos inside the showroom')
+        ]
+      },
+      {
+        id: '1300',
+        time: '13:00',
+        title: 'At the counter',
+        body: 'Bills get an orange header row and total so the numbers are easy to check. A scan-and-pay standee and the visiting card finish the sale.',
+        gridImages: [
+          aoneImage('aone-13-invoice.jpg', 'Aone Sales bill with orange header and total rows'),
+          aoneImage('aone-14-payment-standee.jpg', 'Aone Sales scan and pay standee'),
+          aoneImage('aone-11-visiting-cards.jpg', 'Aone Sales visiting cards'),
+          aoneImage('aone-12-letterhead-envelope.jpg', 'Aone Sales letterhead and envelopes')
+        ]
+      },
+      {
+        id: '1600',
+        time: '16:00',
+        title: 'Out for delivery',
+        body: 'The van carries the flow graphic across its side. Boxes and cable drums carry the logo, so every order that leaves the shop is a small advert.',
+        wideImage: aoneImage(
+          'aone-15-delivery-van.jpg',
+          'Aone Sales delivery truck wrapped in navy with an orange A graphic'
+        ),
+        gridImages: [
+          aoneImage('aone-16-packaging-boxes.jpg', 'Aone Sales shipping and retail boxes'),
+          aoneImage('aone-17-cable-drum.jpg', 'Aone Sales logo on a navy cable drum')
+        ]
+      }
+    ]
+  },
+  counts: [
+    { value: '1', label: 'Flowing mark' },
+    { value: '2', label: 'Brand colours' },
+    { value: '1', label: 'Typeface' },
+    { value: '15+', label: 'Touchpoints' }
+  ],
+  collaboration: {
+    heading: 'Ready for a shop people remember?',
+    body: 'Founder-to-founder work, from the first idea through signage, stationery, uniforms and every touchpoint your customers see.'
+  }
+};
+
 /* Selected work — CONCEPT PLACEHOLDERS ONLY, not client projects. */
 /* Selected work — Curated showcase matching Dzinr Studio scale */
 export const projects: Project[] = [
@@ -415,152 +945,219 @@ export const projects: Project[] = [
     }
   },
   {
-    id: 'common-ground',
-    name: 'Common Ground',
-    year: '2025',
-    category: 'Civic Culture & Cafe',
-    discipline: 'Strategy · Identity',
-    summary: 'A positioning and visual identity system for everyday civic dialogue and community culture.',
-    placeholder: true,
-    comingSoon: true,
-    preview: { alt: 'Brand identity mockup for Common Ground cafe and space', mark: 'common' },
+    id: 'matero',
+    name: 'Matero',
+    year: '2026',
+    category: 'Delivery & Logistics',
+    discipline: 'Brand Identity & Brand Applications',
+    summary:
+      'Brand identity, packaging, fleet livery and stationery for Matero, a Nagpur brand that brings building materials from the warehouse to the site.',
+    placeholder: false,
+    comingSoon: false,
+    href: '/work/matero/',
+    image: '/images/projects/Matero/matero-01-hero-truck.jpg',
+    preview: {
+      alt: 'Matero rust pickup truck loaded with cement bags and steel rods at golden hour'
+    },
     theme: {
-      bg: '#1f1613',
+      bg: '#161614',
       text: '#f6f4ef',
       accent: '#ff551f'
     },
     caseStudy: {
-      clientType: 'Urban Cultural Hub & Micro-Roastery',
-      timeline: '6 Weeks',
-      deliverables: [
-        'Civic Brand Manifesto & Naming',
-        'Modular Typography System',
-        'Custom Iconography & Wayfinding',
-        'Packaging for Small-Batch Beans',
-        'Spatial Signage & Event Posters'
-      ],
-      challenge: 'Urban coffee shops frequently oscillate between elitist specialty minimalism and kitschy communal warmth. Common Ground sought to be an unpretentious civic hearth—a place for debate, literature, and outstanding coffee.',
-      solution: 'Developed an energetic, typographic identity rooted in vintage newsprint, modern civic posters, and bold contrast. Two overlapping circles form the core mark, representing community convergence.',
+      clientType: 'Delivery & Logistics · Nagpur, India',
+      timeline: '',
+      deliverables: ['Logo', 'Packaging', 'Fleet livery', 'Stationery'],
+      challenge: materoCaseStudy.challenge.body,
+      solution: materoCaseStudy.solution.body,
       pillars: {
         strategy: {
           title: '01 · Strategy',
-          summary: 'Positioned as "The Third Place with a Point of View"—accessible, democratic, and intellectually curious.',
+          summary: 'Heavy industry, light experience.',
           details: [
-            'Neighborhood cultural demographic survey',
-            'Mission statement: "Coffee, Conversation, Common Ground"',
-            'Community event programming and editorial guidelines'
+            'Built to feel solid on a construction site and simple in an app',
+            'Trusted by builders and approachable for homeowners'
           ]
         },
         identity: {
           title: '02 · Visual Identity',
-          summary: 'Heavy grotesque display type combined with bold editorial rules and a vivid dual-circle emblem.',
+          summary: 'Custom steel-beam m wordmark, Geom typography, and Matero Rust & Cream palette.',
           details: [
-            'Geometric double-circle logomark representing dialogue',
-            'Space Grotesk headline system paired with sturdy newsprint sans',
-            'Warm terra-cotta, newsprint white, and high-contrast carbon black'
+            'Cream-on-rust hero wordmark and rust-on-cream paper version',
+            'Standalone m icon for app tile, favicon, and social profile',
+            'Heavy brand rule and repeating wordmark pattern'
           ]
         },
         packaging: {
           title: '03 · Packaging',
-          summary: 'Recycled foil-free coffee pouches with modular roast date stamps and origin story labels.',
+          summary: 'Every delivery carries the name via rust branded packing tape.',
           details: [
-            'Kraft compostable bean bags with bright label bands',
-            'Takeaway cups made with unbleached fiber and dynamic typography',
-            'Custom ceramic diner mugs with debossed emblems'
+            'Repeating wordmark rust packing tape over plain kraft boxes',
+            'Cost-effective branding visible from every side on the doorstep'
           ]
         },
         communications: {
-          title: '04 · Communications',
-          summary: 'A monthly printed broadsheet newsletter, discussion posters, and vibrant street banners.',
+          title: '04 · Collateral & Stationery',
+          summary: 'The identity across office, warehouse, and site operations.',
           details: [
-            'Bi-weekly cultural broadsheet "The Ground Wire"',
-            'Screen-printed event posters for book launches and open forums',
-            'High-contrast typographic Instagram announcements'
+            'Invoices, bill books, visiting cards, and staff IDs',
+            'Office notebooks in cream and rust',
+            'Crew t-shirts and branded safety helmets'
           ]
         },
         applications: {
-          title: '05 · Applications',
-          summary: 'Enamel spatial signage, menu boards, and digital mobile order interface.',
+          title: '05 · Fleet & Digital Applications',
+          summary: 'Unified fleet livery on the road and one-tap recognition on the home screen.',
           details: [
-            'Cast-iron architectural hanging blade signage',
-            'Modular wooden magnetic menu boards behind the brew bar',
-            'Quick-order mobile web experience with minimal friction'
+            'Consistent rust body and cream wordmark across pickups, tempos, and scooters',
+            'Office and warehouse fascia signage',
+            'App icon tile shared across mobile, favicon, and Instagram'
           ]
         }
       }
     }
   },
   {
-    id: 'good-habit',
-    name: 'Good Habit',
-    year: '2024',
-    category: 'Sparkling Energy',
-    discipline: 'Packaging · Campaign',
-    summary: 'A high-octane consumer wellness drink with electric typography, citrus accents, and bold shelf presence.',
-    placeholder: true,
-    comingSoon: true,
-    preview: { alt: 'Product photography of Good Habit beverage cans', mark: 'habit' },
+    id: 'bonsai-blooms',
+    name: 'Bonsai Blooms',
+    year: '2026',
+    category: 'Preschool & Education',
+    discipline: 'Brand Identity & Brand Applications',
+    summary:
+      'Brand identity, uniforms, campus signage and stationery for Bonsai Blooms, a preschool in Nagpur built on one promise: mindful beginnings, bright futures.',
+    placeholder: false,
+    comingSoon: false,
+    href: '/work/bonsai-blooms/',
+    image: '/images/projects/BonsaiBlooms/bonsai-01-hero-gate.jpg',
+    preview: {
+      alt: 'Bonsai Blooms school gate with a colourful logo arch, rainbows and flowers'
+    },
     theme: {
-      bg: '#121110',
+      bg: '#161614',
       text: '#f6f4ef',
       accent: '#ff551f'
     },
     caseStudy: {
-      clientType: 'Functional Beverage Venture',
-      timeline: '10 Weeks',
-      deliverables: [
-        'Category Positioning & Tone',
-        'Can Packaging Architecture (4 Flavors)',
-        'Display Typography & 3D Renders',
-        'Retail Shipper Display Units',
-        'Launch Campaign Art Direction'
-      ],
-      challenge: 'Energy drinks were trapped between hyper-masculine neon gaming cans and timid pastel seltzers. Good Habit needed a vibrant, punchy aesthetic that made clean natural caffeine look exciting on crowded supermarket shelves.',
-      solution: 'Engineered an iconic slim-can design featuring ultra-condensed typography wrapping 180 degrees, vivid color-blocking, and an arched archway motif signaling routine and ritual.',
+      clientType: 'Preschool & Education · Nagpur, India',
+      timeline: '',
+      deliverables: ['Logo', 'Uniforms', 'Campus signage', 'Stationery'],
+      challenge: bonsaiBloomsCaseStudy.challenge.body,
+      solution: bonsaiBloomsCaseStudy.solution.body,
       pillars: {
         strategy: {
           title: '01 · Strategy',
-          summary: 'Claiming the intersection of clean wellness and unstoppable kinetic momentum.',
+          summary: 'Fun for kids, trusted by parents.',
           details: [
-            'Shelf-impact audit across leading beverage retailers',
-            'Brand positioning: "Energy without the Apology"',
-            'Flavor taxonomy and functional benefit hierarchy'
+            'Balances joyful early-learning energy with parent-facing clarity and safety',
+            'Built around the promise: mindful beginnings, bright futures'
           ]
         },
         identity: {
           title: '02 · Visual Identity',
-          summary: 'Monumental condensed lettering with electric citrus accents on matte obsidian fields.',
+          summary: 'Hand-built multi-colour wordmark, Brady Bunch Remastered, Montserrat, and three bright colours.',
           details: [
-            'Custom flared grotesque wordmark with kinetic angles',
-            'High-contrast electric citrus and vibrant orange accents',
-            'Archway iconography symbolizing daily positive habits'
+            'Playful leaning letters in Bloom Orange, Sky Blue, and Sunny Yellow on Chalk White',
+            'Standalone B icon and building-block corner pattern',
+            'Full-colour hero mark and white reversed mark on colour fields'
           ]
         },
         packaging: {
-          title: '03 · Packaging',
-          summary: 'Tactile matte slim aluminum cans with gloss spot UV varnish highlighting flavor bursts.',
+          title: '03 · Uniforms & School Gear',
+          summary: 'Play in the letters, calm in the layout.',
           details: [
-            '330ml sleek can packaging with 360-degree typography wrap',
-            'Full color-coded flavor architecture: Yuzu Ginger, Blood Orange, Lime Mint',
-            'Point-of-sale corrugated retail endcap display units'
+            'Bloom Orange polo uniforms with navy collars',
+            'Custom school backpacks, water bottles, and lunch boxes'
           ]
         },
         communications: {
-          title: '04 · Communications',
-          summary: 'High-speed motion graphics, outdoor billboard campaigns, and athletic sponsorship collateral.',
+          title: '04 · Stationery & Collateral',
+          summary: 'From the front desk to the school bag.',
           details: [
-            'Animated 3D can reveals and liquid splash direction',
-            'Wild-posting poster campaigns in urban financial and transit hubs',
-            'Digital creator launch kit with branded merchandise'
+            'Visiting cards, envelopes, and teacher ID lanyards',
+            'Illustrated book covers and colour-coded subject notebooks',
+            'Sky Blue office stamp for report cards, certificates, and notes home'
           ]
         },
         applications: {
-          title: '05 · Applications',
-          summary: 'DTC subscription web store, refrigerated retail point-of-sale displays, and event sampling bars.',
+          title: '05 · Campus & Classrooms',
+          summary: 'Clear panels and light walls across gates, reception, classrooms, and buses.',
           details: [
-            'High-conversion Shopify Plus e-commerce storefront',
-            'Custom event beverage cart and sampling tent for festivals',
-            'Production guidelines and color calibration for aluminum can printing'
+            'School gate arch and 3D reception signage',
+            'Classroom wall graphics and yellow-and-white school bus livery'
+          ]
+        }
+      }
+    }
+  },
+  {
+    id: 'aone-sales',
+    name: 'Aone Sales',
+    year: '2026',
+    category: 'Electrical retail',
+    discipline: 'Brand Identity & Rollout',
+    summary:
+      'A brand for a Nagpur shop that sells ceiling fans, lights, switches and cables, built around one flowing line.',
+    placeholder: false,
+    comingSoon: false,
+    href: '/work/aone-sales/',
+    image: '/images/projects/aone/aone-01-hero-storefront.jpg',
+    preview: {
+      alt: 'Aone Sales shopfront with a navy and orange sign board above a glass front full of fans and lights'
+    },
+    theme: {
+      bg: '#161614',
+      text: '#f6f4ef',
+      accent: '#ff551f'
+    },
+    caseStudy: {
+      clientType: 'Electrical retail · Nagpur, India',
+      timeline: '',
+      deliverables: ['Logo & flowing A mark', 'Shop signage', 'Stationery', 'Uniforms', 'Delivery fleet & packaging'],
+      challenge:
+        'Electrical retail shops often disappear behind a clutter of supplier boards. Aone Sales needed one clear, recognisable system across the storefront, counter, team, and delivery fleet.',
+      solution: aoneSalesCaseStudy.idea.body,
+      pillars: {
+        strategy: {
+          title: '01 · Strategy',
+          summary: 'One line. No breaks.',
+          details: [
+            'Single flowing A mark inspired by current running through a cable',
+            'Clean storefront and counter focus without supplier-logo clutter'
+          ]
+        },
+        identity: {
+          title: '02 · Visual Identity',
+          summary: 'Flowing orange A, heavy navy ONE, wide SALES, and Montserrat.',
+          details: [
+            'Full-colour, reversed white-on-navy, and standalone A mark tiles',
+            'Deep Navy #0F263A and Aone Orange #F16622 paired with White and Light Grey',
+            'Oversized cropped A flow graphic for edges and wraps'
+          ]
+        },
+        packaging: {
+          title: '03 · Packaging & Fleet',
+          summary: 'Every order that leaves the shop carries the brand.',
+          details: [
+            'Shipping and retail packaging boxes',
+            'Navy cable drums with the Aone Sales mark',
+            'Delivery van wrap with the oversized orange flow graphic'
+          ]
+        },
+        communications: {
+          title: '04 · Stationery & Counter',
+          summary: 'Clear numbers and consistent branding at checkout.',
+          details: [
+            'Invoices with orange header and total rows',
+            'Scan-and-pay counter standee, visiting cards, letterhead, and envelopes'
+          ]
+        },
+        applications: {
+          title: '05 · Storefront & Team',
+          summary: 'From shutter-up signage to the showroom floor.',
+          details: [
+            'High-contrast navy and orange shopfront fascia and billboard',
+            'Backlit showroom wall and orange counter',
+            'Navy team polos with orange tipping and chest flow graphic'
           ]
         }
       }
