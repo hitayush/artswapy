@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import TextLink from '@/components/primitives/TextLink';
 import CTAButton from '@/components/primitives/CTAButton';
 import CopyEmail from '@/components/primitives/CopyEmail';
@@ -28,6 +29,9 @@ function useStableCallback<A extends unknown[]>(fn: (...args: A) => void) {
 }
 
 export default function HeaderClient({ name, nav, cta, mailto, address, template }: HeaderProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/' || pathname === '';
   const [onInverse, setOnInverse] = useState(false);
   const [hideCta, setHideCta] = useState(false);
   const [current, setCurrent] = useState<string>('');
@@ -164,13 +168,21 @@ export default function HeaderClient({ name, nav, cta, mailto, address, template
       <div className="header-bg inverse" aria-hidden="true" />
       <div className="header-inner">
         <div className="wordmark-group">
-          <TextLink href="#top" className="wordmark logo-link" ariaLabel={`${name}, back to top`}>
+          <TextLink
+            href={isHome ? '#top' : '/'}
+            className="wordmark logo-link"
+            ariaLabel={isHome ? `${name}, back to top` : `${name}, home`}
+          >
             <ArtSwapyLogo />
           </TextLink>
         </div>
         <nav aria-label="Primary" className="nav">
           {nav.map((n) => (
-            <TextLink key={n.href} href={n.href} current={current === n.href}>
+            <TextLink
+              key={n.href}
+              href={isHome ? n.href : `/${n.href}`}
+              current={isHome ? current === n.href : n.href === '#work'}
+            >
               {n.label}
             </TextLink>
           ))}
@@ -196,20 +208,26 @@ export default function HeaderClient({ name, nav, cta, mailto, address, template
       <dialog id="menu" ref={dialogRef} className="menu" aria-label="Menu">
         <div className="menu-inner">
           <nav aria-label="Menu" className="menu-links">
-            {nav.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className="poster"
-                onClick={(e) => {
-                  e.preventDefault();
-                  closeMenu();
-                  window.setTimeout(() => scrollToHash(n.href), 280);
-                }}
-              >
-                <span>{n.label}</span>
-              </a>
-            ))}
+            {nav.map((n) => {
+              const targetHref = isHome ? n.href : `/${n.href}`;
+              return (
+                <a
+                  key={n.href}
+                  href={targetHref}
+                  className="poster"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenu();
+                    window.setTimeout(() => {
+                      if (isHome) scrollToHash(n.href);
+                      else router.push(targetHref);
+                    }, 280);
+                  }}
+                >
+                  <span>{n.label}</span>
+                </a>
+              );
+            })}
           </nav>
           <div className="menu-foot">
             <div className="menu-theme-row">

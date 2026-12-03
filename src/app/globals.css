@@ -6305,6 +6305,7 @@ html[data-theme='dark'] .cs-deliverables-box {
   background: var(--bg);
   color: var(--ink);
   overflow-x: hidden;
+  padding-top: var(--header-h);
 }
 
 .cs-softtouch-flow {

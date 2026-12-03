@@ -8,7 +8,7 @@ import Mark from '@/components/primitives/Mark';
 import PlaceholderTag from '@/components/primitives/PlaceholderTag';
 import CTAButton from '@/components/primitives/CTAButton';
 import RevealRoot from '@/components/primitives/RevealRoot';
-import ThemeToggle from '@/components/primitives/ThemeToggle.client';
+import Header from '@/components/sections/Header/Header';
 import SofttouchCaseStudy from '@/components/case-studies/SofttouchCaseStudy';
 import MoleculeCaseStudy from '@/components/case-studies/MoleculeCaseStudy';
 import MateroCaseStudy from '@/components/case-studies/MateroCaseStudy';
@@ -106,6 +106,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <article className="cs-page" style={{ '--project-accent': project.theme?.accent ?? '#ff551f' } as React.CSSProperties}>
+      <Header />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -189,25 +190,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
         />
       ) : (
         <div className="cs-st-case-flow">
-          {/* Top Navigation Bar (matching Softtouch) */}
-          <header className="cs-topbar">
-            <div className="cs-topbar-inner">
-              <Link href="/" className="cs-back-link" aria-label="Back to Studio">
-                <span className="arrow-back" aria-hidden="true">←</span>
-                <span>Back to Studio</span>
-              </Link>
-              <div className="cs-brand-mark">
-                <Link href="/" className="wordmark">
-                  {site.name}
-                </Link>
-              </div>
-              <div className="cs-topbar-action">
-                <ThemeToggle />
-                <CTAButton href={enquiryHref} label="Enquire like this" size="sm" />
-              </div>
-            </div>
-          </header>
-
           <main id="main" tabIndex={-1}>
             {/* Feature Hero Visual Frame */}
             <RevealRoot as="section" className="cs-st-sec cs-st-guttered" style={{ paddingTop: 'clamp(16px, 2.2vw, 28px)' }}>

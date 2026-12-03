@@ -3,10 +3,9 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import type { CaseStudyImage, Project } from '@/types/content';
-import { aoneSalesCaseStudy as story, site } from '@/content/site';
+import { aoneSalesCaseStudy as story } from '@/content/site';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/motion/gsap';
 import CTAButton from '@/components/primitives/CTAButton';
-import ThemeToggle from '@/components/primitives/ThemeToggle.client';
 import FooterClose from '@/components/sections/FooterClose/FooterClose';
 import styles from './AoneSalesCaseStudy.module.css';
 
@@ -288,25 +287,6 @@ export default function AoneSalesCaseStudy({
           </a>
         ))}
       </nav>
-
-      {/* ═══ Shared ArtSwapy Studio Top Navigation Bar ═══ */}
-      <header className="cs-topbar">
-        <div className="cs-topbar-inner">
-          <Link href="/" className="cs-back-link" aria-label="Back to Studio">
-            <span className="arrow-back" aria-hidden="true">←</span>
-            <span>Back to Studio</span>
-          </Link>
-          <div className="cs-brand-mark">
-            <Link href="/" className="wordmark">
-              {site.name}
-            </Link>
-          </div>
-          <div className="cs-topbar-action">
-            <ThemeToggle />
-            <CTAButton href={enquiryHref} label="Enquire like this" size="sm" />
-          </div>
-        </div>
-      </header>
 
       <main id="main" tabIndex={-1}>
         {/* =========================================================================

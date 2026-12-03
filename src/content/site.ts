@@ -1100,9 +1100,9 @@ export const projects: Project[] = [
     placeholder: false,
     comingSoon: false,
     href: '/work/aone-sales/',
-    image: '/images/projects/aone/aone-01-hero-storefront.jpg',
+    image: '/images/projects/aone/aone-17-cable-drum.jpg',
     preview: {
-      alt: 'Aone Sales shopfront with a navy and orange sign board above a glass front full of fans and lights'
+      alt: 'Aone Sales navy wooden cable drum wound with orange electrical cable and branded AONE SALES logo'
     },
     theme: {
       bg: '#161614',
